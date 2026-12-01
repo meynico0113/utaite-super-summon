@@ -595,7 +595,7 @@ $("auto").onclick=()=>{autoDeck();renderCards()};
 const tab=v=>{if(fighting)return;if(v==="B")homeStop();else homeStart();["G","C","B"].forEach(k=>$("t"+k).classList.toggle("on",k===v));$("vC").classList.toggle("on",v==="C");$("vB").classList.toggle("on",v==="B");if(v==="C")renderCards();if(v==="B")renderBattle()};
 $("tG").onclick=()=>tab("G");$("tC").onclick=()=>tab("C");$("tB").onclick=()=>tab("B");
 // ===== バトル =====
-const MB=[.69,.78,.85,.9,.99,1.17,1.26,1.36,1.48,1.81,2.06,2.55,3.03,4.1,5.26,6.76,8.76,11.46,15.62,19];
+const MB=[.69,1.02,1.36,1.73,2.15,2.76,3.43,4.23,5.2,6.05,6.95,8.23,9.47,10.5,12.14,13.75,15.57,16.7,17.46,19];
 const mOf=n=>{const x=n/5;if(x<1)return .6+(MB[0]-.6)*x;if(x>=20)return 19*Math.pow(1.02,n-100);const i=Math.floor(x),f=x-i;return MB[i-1]*Math.pow(MB[i]/MB[i-1],f)};
 const mkEnemies=n=>{const m=mOf(n);
   if(n%5===0){const k=Math.min(n/5,20),lv=Math.min(9,Math.floor((k-1)/2)),i=rnd(POOL.UR),s=stat(i,1,m);return[{img:`boss_h${k-1}.jpg`,name:bossName(k)+"めいちゃん",bk:k,moves:HM[lv],horror:lv,el:HE6[k%6],i,r:"UR",atk:Math.round(s.atk*1.4),hp:Math.round(s.hp*4.5),boss:1}]}
