@@ -45,7 +45,7 @@ body{margin:0;background:#000;color:#fff;font:16px/1.5 "Zen Kaku Gothic New",sys
 .bo .stars{opacity:0}
 @keyframes drift{to{background-position:300px 600px}}
 header{position:absolute;top:max(18px,env(safe-area-inset-top));left:0;right:0;text-align:center;z-index:5;pointer-events:none;transition:opacity .4s}
-.run header{opacity:0}
+.run header,.s4 header{opacity:0}
 .logo{font:900 clamp(26px,7.5vw,50px)/1.05 "Cinzel",serif;letter-spacing:.04em;background:linear-gradient(180deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px #e8b23a66)}
 .tag{font-weight:900;font-size:13px;color:var(--g1);margin-top:8px;opacity:.9}
 /* 魔法陣 */
@@ -288,7 +288,7 @@ body.busy .nav{display:none}
 @keyframes fspin{to{transform:rotate(360deg)}}
 #field.shk{animation:quake .08s linear 6}
 .elb{position:absolute;z-index:2;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font:900 13px/1 "Zen Kaku Gothic New",sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 0 8px var(--ec),0 1px 3px #000;background:var(--ec);text-shadow:0 1px 2px #0008}
-.e0{--ec:#ef4444}.e1{--ec:#eab308}.e2{--ec:#3b82f6}.e3{--ec:#16a34a}.e4{--ec:#7c3aed}.e5{--ec:#8a7a1a}
+.e0{--ec:#ef4444}.e1{--ec:#eab308}.e2{--ec:#3b82f6}.e3{--ec:#16a34a}.e4{--ec:#7c3aed}.e5{--ec:#8a7a1a}.e6{--ec:#ff6fb5}
 .mc .elb{left:5px;top:24px;font-size:11px}
 .u.boss .mc .elb{font-size:15px}
 .card .elb{left:6%;top:18%;font-size:clamp(9px,2.4vw,16px)}
@@ -298,6 +298,13 @@ body.busy .nav{display:none}
 .reco{display:block;margin-top:4px;color:#ffe9a8;font-weight:900}
 .reco .elb,.echart .elb{position:static;display:inline-grid;width:1.6em;height:1.6em;font-size:12px;vertical-align:middle;margin:0 1px}
 .dmg.adv{color:#ffe46a}.dmg.weak{color:#9aa4b8;font-size:20px}
+.cLR .front{background:conic-gradient(from var(--a,0deg),#fff,#ffe46a,#fff7c8,#e8b23a,#fff,#ffe46a,#fff);animation:spinb 1.4s linear infinite;box-shadow:0 0 40px #ffe46a,0 0 90px #ffffffaa}
+.cLR .back{border-color:#ffe46a;box-shadow:0 0 30px #ffe46a,0 0 60px #fff8,inset 0 0 20px #000}
+.cLR .badge{background-image:linear-gradient(180deg,#fff,#fff7c8 30%,#ffd34a 65%,#c98a12);filter:drop-shadow(0 2px 2px #000) drop-shadow(0 0 14px #ffe46a)}
+.cLR .stars5{background:linear-gradient(90deg,#fff,#ffe46a,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cLR.open::after,.cLR.spin::after{background:radial-gradient(circle,#fff 0,#ffe46acc 25%,#fff7c888 40%,transparent 62%)}
+.tlr .big b{background-image:linear-gradient(180deg,#fff,#fff7c8 30%,#ffd34a 65%,#c98a12);filter:drop-shadow(0 0 24px #ffe46a)}
+.mc.LR{background:conic-gradient(from 200deg,#fff,#ffe46a,#fff7c8,#e8b23a,#fff);box-shadow:0 0 14px #ffe46a}
 .credit{text-align:center;font-size:11px;color:#ffffff88;margin:18px 0 0}
 .empty{max-width:520px;margin:50px auto;text-align:center;color:#d8c8ee;font-weight:700;line-height:1.8}
 .newb{position:absolute;top:5%;right:6%;font:900 clamp(10px,2.6vw,18px)/1 sans-serif;padding:4px 8px;border-radius:6px;background:#ff3d8b;color:#fff;box-shadow:0 0 10px #ff3d8b;z-index:2}
@@ -336,10 +343,10 @@ body.busy .nav{display:none}
     <div class="sparks" id="sparks"></div>
     <div class="cut" id="cut"><b id="cutB"></b><small id="cutS"></small></div>
     <div class="sweep" id="sweep">MEYCHAN</div>
-    <div class="q">!?</div>
+    <div class="q" id="qq">!?</div>
   </div>
   <div class="confetti" id="confetti"></div>
-  <header><div class="logo">UTAITE<br>SUPER SUMMON</div><div class="tag">排出率　UR 3%　SR 25%　R 72%（全員めいちゃん）</div></header>
+  <header><div class="logo">UTAITE<br>SUPER SUMMON</div><div class="tag">排出率　LR 0.5%　UR 3%　SR 25%　R 71.5%（全員めいちゃん）</div></header>
   <div class="hint">TAP TO SUMMON</div>
   <div class="results" id="results"><div class="grid" id="grid"></div><div class="big" id="big"><b id="bigT">UR</b></div></div>
 
@@ -377,21 +384,24 @@ body.busy .nav{display:none}
 {
 const $=id=>document.getElementById(id);
 const POOL={
-  UR:[0,1,4,18,24,30],
-  SR:[9,12,13,15,16,17,20,22,25,26,27,28,33],
-  R:[2,3,5,6,7,8,10,11,14,19,21,23,29,31,32,34]
+  LR:[35,36],
+  UR:[0,1,4,18,24,30,43,44,45],
+  SR:[9,12,13,15,16,17,20,22,25,26,27,28,33,37,39,40],
+  R:[2,3,5,6,7,8,10,11,14,19,21,23,29,31,32,34,38,41,42]
 };
-const EL=["炎","光","水","木","闇","臭","光","水","木","木","木","炎","光","闇","水","炎","闇","炎","光","水","臭","水","光","臭","臭","闇","水","闇","炎","炎","木","臭","炎","水","闇"];
+const EL=["炎","光","水","木","闇","臭","光","水","木","木","木","炎","光","闇","水","炎","闇","炎","光","水","臭","水","光","臭","臭","闇","水","闇","炎","炎","木","臭","炎","水","闇","猫","猫","闇","炎","水","木","光","臭","臭","木","光"];
 const ADV={炎:"木",木:"水",水:"炎",光:"闇",闇:"光"};
-const elMul=(a,d)=>{let m=1;if(ADV[a]===d)m=1.5;else if(ADV[d]===a)m=.7;if(a==="臭")m*=1.2;if(d==="臭")m*=1.2;return m};
-const elB=e=>`<div class="elb e${"炎光水木闇臭".indexOf(e)}">${e}</div>`;
-const RATE=[["UR",3],["SR",25],["R",72]];
-const STARS={R:"★★★",SR:"★★★★",UR:"★★★★★★"};
-const RANK={R:0,SR:1,UR:2};
+const elMul=(a,d)=>{let m=1;if(a==="猫")m*=2;if(d==="猫")m*=.5;if(ADV[a]===d)m=1.5;else if(ADV[d]===a)m=.7;if(a==="臭")m*=1.2;if(d==="臭")m*=1.2;return m};
+const elB=e=>`<div class="elb e${"炎光水木闇臭猫".indexOf(e)}">${e}</div>`;
+const RATE=[["LR",.5],["UR",3],["SR",25],["R",71.5]];
+const STARS={R:"★★★",SR:"★★★★",UR:"★★★★★★",LR:"★★★★★★★"};
+const NM=i=>i===35?"めいちゃん（ちゅんぺいの姿）":i===36?"めいちゃん（ちゃちゃぽんの姿）":i>=43?"めいちゃん（幼少期）":"めいちゃん";
+const RANK={R:0,SR:1,UR:2,LR:3};
 Object.values(POOL).flat().forEach(i=>{const im=new Image();im.src=`m${i}.jpg`});
 let total=0,got={R:0,SR:0,UR:0};
 try{total=+localStorage.getItem("meiTotal")||0;got=JSON.parse(localStorage.getItem("meiGot"))||got}catch(e){}
-const upd=()=>{$("cnt").textContent=`召喚回数 ${total}　|　UR ${got.UR}　SR ${got.SR}　R ${got.R}`};
+got.LR=got.LR||0;
+const upd=()=>{$("cnt").textContent=`召喚回数 ${total}　|　LR ${got.LR}　UR ${got.UR}　SR ${got.SR}　R ${got.R}`};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // 装飾
 $("rays").innerHTML=Array.from({length:24},(_,i)=>{const a=i*15*Math.PI/180;return `<line x1="${200+64*Math.cos(a)}" y1="${200+64*Math.sin(a)}" x2="${200+92*Math.cos(a)}" y2="${200+92*Math.sin(a)}"/>`}).join("");
@@ -407,7 +417,7 @@ const roll=min=>{
   for(const [k,p] of ok){if((x-=p)<0)return k}
   return "R";
 };
-const cardHTML=({r,i,nw})=>`<div class="card c${r}" data-r="${r}"><div class="inner"><div class="face back"></div><div class="face front"><div class="art"><img alt="めいちゃん" src="m${i}.jpg">${nw?'<div class="newb">NEW</div>':""}<div class="holo"></div><div class="badge">${r}</div>${elB(EL[i])}<div class="plate"><div class="stars5">${STARS[r]}</div><div class="nm">めいちゃん</div></div></div></div></div></div>`;
+const cardHTML=({r,i,nw})=>`<div class="card c${r}${r==="LR"?" cUR":""}" data-r="${r}"><div class="inner"><div class="face back"></div><div class="face front"><div class="art"><img alt="めいちゃん" src="m${i}.jpg">${nw?'<div class="newb">NEW</div>':""}<div class="holo"></div><div class="badge">${r}</div>${elB(EL[i])}<div class="plate"><div class="stars5">${STARS[r]}</div><div class="nm">${NM(i)}</div></div></div></div></div></div>`;
 // 効果音（Web Audioで合成）
 let AC=null,bus=null,NZ=null,muted=false,bgmG=null,bgmSrc=null,homeG=null,homeSrc=null,homeOn=false;const HV=.35;
 try{muted=localStorage.getItem("meiMute")==="1"}catch(e){}
@@ -437,13 +447,14 @@ const st=$("stage"),fl=$("flash"),cam=$("cam");
 let timers=[],running=false,cards=[],count=1,tier="R";
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
 const flash=(rain)=>{fl.className="flash";void fl.offsetWidth;fl.className="flash on"+(rain?" rainbow":"")};
-const ph=(...p)=>{st.className=`stage run t${tier.toLowerCase()} `+p.join(" ")};
+const TC=()=>`t${tier.toLowerCase()}${tier==="LR"?" tur":""}`;
+const ph=(...p)=>{st.className=`stage run ${TC()} `+p.join(" ")};
 const cut=(b,s,rain)=>{const c=$("cut");$("cutB").textContent=b;$("cutS").textContent=s;c.className="cut";void c.offsetWidth;c.className="cut go"+(rain?" rain":"")};
 const sweep=()=>{const s=$("sweep");s.className="sweep";void s.offsetWidth;s.className="sweep go"};
 const hit=ms=>{cam.classList.add("hit");setTimeout(()=>cam.classList.remove("hit"),ms)};
 const finish=()=>{
   timers.forEach(clearTimeout);timers=[];
-  st.className=`stage t${tier.toLowerCase()} s4`;
+  st.className=`stage ${TC()} s4`;
   $("cut").className="cut";$("sweep").className="sweep";
   cards.forEach(c=>{const inn=c.firstElementChild;inn.style.transition="none";c.classList.remove("spin");c.classList.add("in","open");void inn.offsetWidth;inn.style.transition=""});
   if(count===1)$("big").classList.add("on");
@@ -454,20 +465,20 @@ const reveal=start=>{
     const c=cards[0];
     if(tier==="R"){at(start,()=>c.classList.add("in"));at(start+500,()=>{c.classList.add("open");SFX.flip();SFX.chime("R")});at(start+900,()=>{$("big").classList.add("on");SFX.stamp()});at(start+1500,finish);return}
     at(start,()=>{c.classList.add("spin");SFX.whoosh()});
-    at(start+1700,()=>{flash(tier==="UR");SFX.chime(tier);if(tier==="UR"){hit(500);SFX.boom(false)}});
+    at(start+1700,()=>{flash(tier==="UR"||tier==="LR");SFX.chime(tier);if(tier==="UR"||tier==="LR"){hit(500);SFX.boom(false)}});
     at(start+1850,()=>{$("big").classList.add("on");SFX.stamp()});
     at(start+2700,finish);
   }else{
-    const gap=tier==="UR"?380:300;
+    const gap=tier==="UR"||tier==="LR"?380:300;
     cards.forEach((c,i)=>{
       at(start+i*120,()=>c.classList.add("in"));
-      at(start+1500+i*gap,()=>{c.classList.add("open");const r=c.dataset.r;SFX.flip();SFX.chime(r);if(r==="UR"){flash(true);hit(450);SFX.don()}else if(r==="SR")hit(150)});
+      at(start+1500+i*gap,()=>{c.classList.add("open");const r=c.dataset.r;SFX.flip();SFX.chime(r);if(r==="UR"||r==="LR"){flash(true);hit(r==="LR"?900:450);SFX.don()}else if(r==="SR")hit(150)});
     });
     at(start+1500+count*gap+700,finish);
   }
 };
 const summon=n=>{
-  if(running)return;running=true;count=n;
+  if(running)return;running=true;count=n;$("qq").textContent="!?";
   const rs=Array.from({length:n},(_,i)=>roll(n===10&&i===9?"SR":"R"));
   tier=rs.reduce((b,r)=>RANK[r]>RANK[b]?r:b,"R");
   rs.forEach(r=>got[r]++);total+=n;
@@ -501,11 +512,17 @@ const summon=n=>{
     at(4300,()=>{flash(true);ph("rb");cut("UR昇格!!","ULTRA RARE",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.7)});
     at(6000,()=>{ph("rb");cut("UR確定","MEYCHAN 100%",true);SFX.don();SFX.chime("SR")});
     at(7600,()=>{$("cut").className="cut";sweep();SFX.whoosh();SFX.riser(1.5)});
-    at(9100,()=>{ph("s3");flash(true);SFX.boom(true)});
-    at(9400,()=>{flash();SFX.don()});
-    at(9700,()=>{flash(true);SFX.boom(true);SFX.fan()});
-    at(11200,()=>ph("s4"));
-    reveal(11300);
+    const X=tier==="LR"?3600:0;
+    if(tier==="LR"){
+      at(9100,()=>{$("qq").textContent="……まだ？";ph("bo")});
+      [9300,9800,10200,10500].forEach(t=>at(t,SFX.beat));
+      at(10900,()=>{flash(true);ph("rb");cut("LR降臨!!","LEGEND RARE",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.6)});
+    }
+    at(9100+X,()=>{ph("s3");flash(true);SFX.boom(true)});
+    at(9400+X,()=>{flash();SFX.don()});
+    at(9700+X,()=>{flash(true);SFX.boom(true);SFX.fan()});
+    at(11200+X,()=>ph("s4"));
+    reveal(11300+X);
   }
 };
 $("p1").onclick=()=>summon(1);
@@ -524,12 +541,12 @@ const RAR={};Object.entries(POOL).forEach(([r,a])=>a.forEach(i=>RAR[i]=r));
 let col={},deck=[],stage=1,speed=1,fighting=false,bt=null,lastWin=false;
 try{col=JSON.parse(localStorage.getItem("meiCol"))||{};deck=JSON.parse(localStorage.getItem("meiDeck"))||[];stage=+localStorage.getItem("meiStage")||1}catch(e){}
 function saveB(){try{localStorage.setItem("meiCol",JSON.stringify(col));localStorage.setItem("meiDeck",JSON.stringify(deck));localStorage.setItem("meiStage",stage)}catch(e){}}
-const MOVES={R:["臭い息","泣き喚く","寝起きの不機嫌","ガラガラボイス"],SR:["叫び散らかす","まじでぶん殴る","高音ロングトーン","ビブラート連打","早口ラップ乱射","エッジボイスでえぐる","腹から声出す"],UR:["生歌ぶっ放し","魂のシャウト","マイク投げ","全力ハモリ","喉が壊れるまで歌う"]};
+const MOVES={LR:["ねこパンチ","へそ天","ゴロゴロ","にゃーん"],R:["臭い息","泣き喚く","寝起きの不機嫌","ガラガラボイス"],SR:["叫び散らかす","まじでぶん殴る","高音ロングトーン","ビブラート連打","早口ラップ乱射","エッジボイスでえぐる","腹から声出す"],UR:["生歌ぶっ放し","魂のシャウト","マイク投げ","全力ハモリ","喉が壊れるまで歌う"]};
 const HN=["億めいちゃん","兆めいちゃん","京めいちゃん","垓めいちゃん","穣めいちゃん","澗めいちゃん","恒河沙めいちゃん","阿僧祇めいちゃん","那由多めいちゃん","無量大数めいちゃん"];
 const HM=[["ガン見"],["ガン見"],["ガン見"],["ガン見","まばたきしない"],["ガン見","まばたきしない"],["まばたきしない"],["まばたきしない","すぐ後ろにいる"],["すぐ後ろにいる"],["すぐ後ろにいる","めいちゃんしか出ない"],["めいちゃんしか出ない"]];
 const PARTY={img:"b1.jpg",name:"パリピめいちゃん（乱入）",moves:["ポップコーンを投げつける","パリピの圧"]};
 HN.forEach((_,k)=>{const im=new Image();im.src=`boss_h${k}.jpg`});
-const BASE={R:[90,330],SR:[160,560],UR:[280,900]},CRIT={R:.1,SR:.15,UR:.25};
+const BASE={R:[90,330],SR:[160,560],UR:[280,900],LR:[620,2300]},CRIT={R:.1,SR:.15,UR:.25,LR:.4};
 const sd=i=>((i*9301+49297)%233280)/233280;
 const lvOf=i=>Math.min(col[i]||0,10);
 const stat=(i,lv,m=1)=>{const r=RAR[i],s=sd(i),g=1+.12*(lv-1);return{atk:Math.round(BASE[r][0]*(.9+.3*s)*g*m),hp:Math.round(BASE[r][1]*(.9+.3*(1-s))*g*m)}};
@@ -537,12 +554,12 @@ const pow=i=>{const s=stat(i,lvOf(i));return s.atk*3+s.hp};
 const owned=()=>Object.keys(col).map(Number).filter(i=>col[i]>0);
 const mcHTML=(i,cls="")=>{const r=RAR[i];if(!(col[i]>0))return `<div class="mc ${r} no"><div class="a">?</div><div class="rk">${r}</div></div>`;const lv=lvOf(i),s=stat(i,lv);return `<div class="mc ${r} ${cls}" data-i="${i}"><div class="a" style="background-image:url(m${i}.jpg)"></div><div class="rk">${r}</div>${elB(EL[i])}<div class="lv">Lv${lv}</div><div class="ps">攻 ${s.atk}<br>体 ${s.hp}</div></div>`};
 const autoDeck=()=>{deck=owned().sort((a,b)=>pow(b)-pow(a)).slice(0,5);saveB()};
-const chartHTML=()=>`<b>属性の相性</b><br>${elB("炎")}→${elB("木")}→${elB("水")}→${elB("炎")}　有利1.5倍／不利0.7倍<br>${elB("光")}⇄${elB("闇")} お互いに1.5倍　${elB("臭")} 全員に1.2倍で殴るけど、受けるダメージも1.2倍`;
-const ORDER=[...POOL.UR,...POOL.SR,...POOL.R];
+const chartHTML=()=>`<b>属性の相性</b><br>${elB("炎")}→${elB("木")}→${elB("水")}→${elB("炎")}　有利1.5倍／不利0.7倍<br>${elB("光")}⇄${elB("闇")} お互いに1.5倍　${elB("臭")} 全員に1.2倍で殴るけど、受けるダメージも1.2倍<br>${elB("猫")} 超レア。全員に2倍で殴って、受けるダメージは半分`;
+const ORDER=[...POOL.LR,...POOL.UR,...POOL.SR,...POOL.R];
 function renderCards(){
   $("echart").innerHTML=chartHTML();
   deck=deck.filter(i=>col[i]>0);
-  $("cInfo").textContent=`所持 ${owned().length}/35種　同じカードが出るとLvアップ（最大Lv10）`;
+  $("cInfo").textContent=`所持 ${owned().length}/${ORDER.length}種　同じカードが出るとLvアップ（最大Lv10）`;
   $("deck").innerHTML=Array.from({length:5},(_,k)=>deck[k]!=null?mcHTML(deck[k],"ind"):`<div class="slot">空き</div>`).join("");
   $("coll").innerHTML=ORDER.map(i=>mcHTML(i,deck.includes(i)?"sel":"")).join("");
 }
@@ -603,9 +620,13 @@ const claw=(t,c)=>{[-28,0,28].forEach((o,k)=>setTimeout(()=>beam({x:t.x-50+o,y:t
 const mic=(a,t)=>{const e=mk("fxmic",{left:a.x+"px",top:a.y+"px","--d":dur(420)+"ms"},`<svg viewBox="0 0 40 40"><rect x="14" y="2" width="12" height="20" rx="6" fill="#ddd" stroke="#333" stroke-width="2"/><rect x="17" y="22" width="6" height="16" rx="2" fill="#222"/></svg>`,700);
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transform=`translate(${t.x-a.x}px,${t.y-a.y}px)`))};
 const scare=img=>mk("fxscare",{backgroundImage:`url(${img})`,"--d":dur(700)+"ms"},"",700);
-const cutin=(u,mv)=>{mk("fxcut",{"--d":dur(950)+"ms"},`<i style="background-image:url(${u.img||`m${u.i}.jpg`})"></i><b>${mv}<small>ULTRA RARE MOVE</small></b>`,950);se("crit",.5)};
+const cutin=(u,mv)=>{mk("fxcut",{"--d":dur(950)+"ms"},`<i style="background-image:url(${u.img||`m${u.i}.jpg`})"></i><b>${mv}<small>${u.r==="LR"?"LEGEND RARE MOVE":"ULTRA RARE MOVE"}</small></b>`,950);se("crit",.5)};
 const RB="linear-gradient(90deg,#ff3d8b,#ffe46a,#6af7ff,#b14dff)";
 const FX={
+  "ねこパンチ":(a,t)=>{txt(t,"にゃっ!!","#ff8ac0",1.4);rings(t,"#fff",2,4);shake()},
+  "へそ天":(a,t)=>{tint("#ffb6d9",.35);txt(t,"へそ天…","#ff8ac0",1.2)},
+  "ゴロゴロ":(a,t)=>{rings(a,"#ffe46a",4,6,120);txt(t,"ゴロゴロ…","#ffb300",1.1)},
+  "にゃーん":(a,t)=>{proj(a,t,["にゃ","にゃ","ん"],9,"#fff",24);txt(t,"にゃーん!!","#ff8ac0",1.4)},
   "叫び散らかす":(a,t)=>{rings(a,"#ffe46a",3,6);txt(t,"ギャアア!!");shake()},
   "まじでぶん殴る":(a,t)=>{txt(t,"ドゴォ!!","#ff2d78",1.4);rings(t,"#fff",1,4);shake()},
   "高音ロングトーン":(a,t)=>{beam(a,t,"linear-gradient(90deg,#fff,#ffe46a)","#ffe46a",10);txt(t,"〜♪","#ffb300")},
@@ -627,7 +648,7 @@ const FX={
 };
 async function playFx(u,mv,ue,te,cr){
   const f=FX[mv];if(!f)return;
-  if(u.r==="UR"&&!u.boss&&(cr||Math.random()<.25)){cutin(u,mv);await sl(950)}
+  if(!u.boss&&(u.r==="LR"||(u.r==="UR"&&(cr||Math.random()<.25)))){cutin(u,mv);await sl(950)}
   f(ctr(ue),ctr(te),u);
   await sl(mv==="マイク投げ"?420:330);
 }
@@ -646,7 +667,7 @@ async function act(u,us,k,T,ts){
   const p=document.createElement("div");p.className="dmg"+(cr?" cr":"")+(em>=1.5?" adv":em<1?" weak":"");p.textContent=(cr?"会心 ":"")+d;te.appendChild(p);setTimeout(()=>p.remove(),900);
   te.classList.remove("hit");void te.offsetWidth;te.classList.add("hit");
   if(cr){se("crit",1);flash()}else se(us==="p"?rnd(["hit1","hit2"]):"hitE",.85);
-  const who=`${us==="p"?"めいちゃん":u.name}［${u.boss?"BOSS":u.r}］`;
+  const who=`${us==="p"?NM(u.i):u.name}［${u.boss?"BOSS":u.r}］`;
   $("blog").className="blog"+(cr?" cr":"");
   $("blog").textContent=(cr?`会心！ ${who}の「${mv}」!! ${d}ダメージ`:`${who}の「${mv}」！ ${d}ダメージ`)+eTxt+(t.hp===0?"　撃破！":"");
   if(t.hp===0)te.classList.add("dead");
