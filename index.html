@@ -206,6 +206,30 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .nav button{flex:1;max-width:170px;min-height:48px;font-size:15px;background:#ffffff10;color:#ffe9a8;box-shadow:0 0 0 1px #ffffff30 inset;border-radius:12px;justify-content:center}
 .nav button.on{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,#b9801f);color:#2a1600}
 body.busy .nav{display:none}
+.spw{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#000d,#0000)}
+body.bf .spw{display:flex}
+.spg{flex:1;height:14px;border-radius:8px;background:#ffffff1f;overflow:hidden;border:1px solid #ffffff33}
+.spg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d8b,#ffe46a);transition:width .25s}
+.spw.full .spg i{background:linear-gradient(90deg,#ffe46a,#fff,#ff3d8b,#ffe46a);background-size:200% 100%;animation:spsh .6s linear infinite}
+@keyframes spsh{to{background-position:-200% 0}}
+.spb{font:900 14px/1 sans-serif;padding:11px 14px;border-radius:12px;border:0;background:#444;color:#aaa;white-space:nowrap;pointer-events:none}
+.spw.full .spb{background:linear-gradient(180deg,#fff7c8,#ffb300 60%,#c2185b);color:#3a0010;pointer-events:auto;animation:spp .5s ease-in-out infinite alternate;box-shadow:0 0 18px #ffd54a}
+.spw.wait .spb{background:#ffe46a;color:#3a0010;animation:none}
+@keyframes spp{to{transform:scale(1.08)}}
+.spc{position:fixed;inset:0;z-index:95;display:none;place-items:center;pointer-events:none;overflow:hidden}
+.spc.on{display:grid;animation:spcf 1.7s forwards}
+.spc .bgk{position:absolute;inset:0;background:repeating-linear-gradient(115deg,#000 0 40px,#1a0010 40px 80px)}
+.spc.LR .bgk{background:repeating-conic-gradient(from 0deg at 50% 50%,#ff3d8b 0 8deg,#ffe46a 8deg 16deg,#6af7ff 16deg 24deg,#b14dff 24deg 32deg);animation:rot 4s linear infinite;width:200vmax;height:200vmax;left:50%;top:50%;margin:-100vmax;opacity:.55}
+.spc.UR .bgk{background:radial-gradient(circle,#ff3d8b 0,#3a0020 60%,#000)}
+.spc.SR .bgk{background:repeating-linear-gradient(115deg,#111 0 30px,#3a2a00 30px 60px)}
+.spc .ph{position:relative;width:min(60vw,300px);aspect-ratio:5/7;border-radius:18px;background:center/cover;box-shadow:0 0 0 6px #fff,0 0 60px #ffe46a;animation:spcph 1.7s cubic-bezier(.2,1.4,.3,1) forwards;opacity:1}
+.spc .nm{position:absolute;left:0;right:0;bottom:18%;text-align:center;font:900 clamp(30px,9vw,60px)/1.1 sans-serif;color:#fff;-webkit-text-stroke:2px #3a0010;text-shadow:0 0 20px #ff3d8b,6px 6px 0 #ff2d78;animation:spnm 1.7s forwards}
+.spc .sub{position:absolute;left:0;right:0;top:12%;text-align:center;font:900 18px sans-serif;color:#ffe46a;letter-spacing:.3em;text-shadow:0 0 8px #000}
+.spc .fan{position:absolute;font:900 18px sans-serif;color:#fff;text-shadow:0 0 6px #ff3d8b;animation:fanf 1.6s ease-out forwards}
+@keyframes spcf{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes spcph{0%{transform:translateX(-120vw) rotate(-20deg);opacity:1}25%{transform:none;opacity:1}80%{transform:scale(1.05);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes spnm{0%,20%{transform:scale(3);opacity:0}35%{transform:scale(1);opacity:1}100%{opacity:1}}
+@keyframes fanf{0%{transform:translateY(40vh) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-20vh) scale(1.2);opacity:0}}
 .view{position:fixed;inset:0;z-index:35;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0,#2a1440,#07030f 70%);padding:max(16px,env(safe-area-inset-top)) 14px 110px}
 .view.on{display:block}
 .vh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;max-width:820px;margin:0 auto 14px}
@@ -222,6 +246,9 @@ body.busy .nav{display:none}
 .mc.UR{background:conic-gradient(from 200deg,#ff3d8b,#ffe46a,#6af7ff,#b14dff,#ff3d8b)}
 .mc .a{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden;background:#140c22 center 25%/cover no-repeat}
 .mc .rk{position:absolute;top:5px;left:7px;font:900 15px/1 "Cinzel",serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
+.mc.awk{background:conic-gradient(from var(--a,0deg),#fff7c8,#e8b23a,#fff,#ffb300,#fff7c8);animation:spinb 2.5s linear infinite;box-shadow:0 0 14px #ffd54a,0 0 30px #ffb30066}
+.mc.awk .lv{font-size:10px;right:4px;color:#fff;background:linear-gradient(90deg,#ff9a3d,#e8b23a);padding:1px 5px;border-radius:5px;text-shadow:0 1px 2px #6a3a00}
+.xsh{background:#000!important;color:#fff!important;border:1px solid #fff5!important}
 .mc .lv{position:absolute;top:5px;right:7px;font-weight:900;font-size:12px;color:#ffe46a;text-shadow:0 1px 3px #000,0 0 4px #000}
 .mc .ps{position:absolute;left:3px;right:3px;bottom:3px;border-radius:0 0 7px 7px;padding:14px 5px 4px;background:linear-gradient(transparent,#000d);font-size:11px;font-weight:900;line-height:1.3;color:#fff}
 .mc.no{opacity:.5;cursor:default}
@@ -388,15 +415,16 @@ body.busy .nav{display:none}
 </section>
 <section class="view" id="vB">
   <div class="forest" id="forest"></div>
-  <div class="vh"><div><h2 id="bStage">STAGE 1</h2><small id="bInfo"></small></div><div style="display:flex;gap:8px"><button class="sbtn ghost" id="eAuto">属性おまかせ</button><button class="sbtn ghost" id="spd">速度 x1</button><button class="sbtn" id="bGo">バトル開始</button></div></div>
+  <div class="vh"><div><h2 id="bStage">STAGE 1</h2><small id="bInfo"></small></div><div style="display:flex;gap:8px"><button class="sbtn ghost" id="eAuto">属性おまかせ</button><button class="sbtn ghost" id="spd">速度 x1</button><button class="sbtn xsh" id="xS1">𝕏で自慢</button><button class="sbtn" id="bGo">バトル開始</button></div></div>
   <div class="field" id="field"><div class="bside" id="eSide"></div><div class="blog" id="blog"></div><div class="bside" id="pSide"></div></div>
   <p class="credit">音楽・効果音：魔王魂</p>
   <div class="empty" id="bEmpty">まだカードがありません。<br>「召喚」でめいちゃんを引いてから挑もう。</div>
 </section>
 <div id="fx"></div>
-<div class="bres" id="bres"><div><h3 id="rT">WIN</h3><p id="rP"></p><div class="bbar"><button id="rGa" style="display:none">ガチャを引く</button><button id="rNext">次のステージへ</button><button class="ghost" id="rBack">閉じる</button></div></div></div>
+<div class="bres" id="bres"><div><h3 id="rT">WIN</h3><p id="rP"></p><div class="bbar"><button id="rGa" style="display:none">ガチャを引く</button><button id="rNext">次のステージへ</button><button class="xsh" id="xS2">𝕏で自慢</button><button class="ghost" id="rBack">閉じる</button></div></div></div>
 <div class="zoom" id="zoom"></div>
 
+<div class="spw" id="spw"><div class="spg"><i id="spi"></i></div><button class="spb" id="spb">必殺技</button></div><div class="spc" id="spc"></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -434,7 +462,7 @@ const roll=min=>{
   for(const [k,p] of ok){if((x-=p)<0)return k}
   return "R";
 };
-const cardHTML=({r,i,nw,up})=>`<div class="card c${r}${r==="LR"?" cUR":""}" data-r="${r}"><div class="inner"><div class="face back"></div><div class="face front"><div class="art"><img alt="めいちゃん" src="m${i}.jpg">${nw?'<div class="newb">NEW</div>':up?`<div class="newb" style="background:#1fbf6a;box-shadow:0 0 10px #1fbf6a">Lv${up}↑</div>`:""}<div class="holo"></div><div class="badge">${r}</div>${elB(EL[i])}<div class="plate"><div class="stars5">${STARS[r]}</div><div class="nm">${NM(i)}</div></div></div></div></div></div>`;
+const cardHTML=({r,i,nw,up})=>`<div class="card c${r}${r==="LR"?" cUR":""}" data-r="${r}"><div class="inner"><div class="face back"></div><div class="face front"><div class="art"><img alt="めいちゃん" src="m${i}.jpg">${nw?'<div class="newb">NEW</div>':up?(up===101?`<div class="newb" style="background:linear-gradient(90deg,#ffe46a,#ff9a3d);color:#3a1a00;box-shadow:0 0 14px #ffe46a">覚醒!! 真Lv1</div>`:`<div class="newb" style="background:#1fbf6a;box-shadow:0 0 10px #1fbf6a">${up>100?`真Lv${up-100}`:`Lv${up}`}↑</div>`):""}<div class="holo"></div><div class="badge">${r}</div>${elB(EL[i])}<div class="plate"><div class="stars5">${STARS[r]}</div><div class="nm">${NM(i)}</div></div></div></div></div></div>`;
 // 効果音（Web Audioで合成）
 let AC=null,bus=null,NZ=null,muted=false,bgmG=null,bgmSrc=null,homeG=null,homeSrc=null,homeOn=false,tG=null,tS=null,tOn=false;const HV=.35;
 try{muted=localStorage.getItem("meiMute")==="1"}catch(e){}
@@ -504,7 +532,7 @@ const summon=n=>{
   try{localStorage.setItem("meiTotal",total);localStorage.setItem("meiGot",JSON.stringify(got))}catch(e){}upd();
   const g=$("grid");g.className="grid"+(n===1?" one":"");
   const ps=rs.map(r=>({r,i:rnd(POOL[r])}));
-  ps.forEach(p=>{p.nw=!(col[p.i]>0);const pl=lvOf(p.i);col[p.i]=(col[p.i]||0)+1;lvl[p.i]=pl?Math.min(100,pl+({R:1,SR:1,UR:3,LR:3})[RAR[p.i]]):1;if(pl)p.up=lvl[p.i]});saveB();
+  ps.forEach(p=>{p.nw=!(col[p.i]>0);const pl=lvOf(p.i);col[p.i]=(col[p.i]||0)+1;lvl[p.i]=pl?Math.min(200,pl+({R:1,SR:1,UR:1,LR:1})[RAR[p.i]]):1;if(pl)p.up=lvl[p.i]});saveB();
   g.innerHTML=ps.map(cardHTML).join("");
   document.body.classList.add("busy");
   cards=[...g.children];
@@ -564,25 +592,27 @@ const MOVES={LR:["ねこパンチ","へそ天","ゴロゴロ","にゃーん"],R:
 const BIGU=[[64,"不可思議"],[60,"那由多"],[56,"阿僧祇"],[52,"恒河沙"],[48,"極"],[44,"載"],[40,"正"],[36,"澗"],[32,"溝"],[28,"穣"],[24,"秭"],[20,"垓"],[16,"京"],[12,"兆"],[8,"億"],[4,"万"]],SM=["","十","百","千"];
 const n10=e=>{if(e<4)return SM[e];for(const[u,t]of BIGU)if(e>=u)return SM[e-u]+t;return""};
 const BN20=[["十",1],["百",2],["千",3],["万",4],["億",8],["兆",12],["京",16],["垓",20],["秭",24],["穣",28],["溝",32],["澗",36],["正",40],["載",44],["極",48],["恒河沙",52],["阿僧祇",56],["那由多",60],["不可思議",64],["無量大数",68]];
-const bossName=k=>BN20[Math.min(k,20)-1][0],bossExp=k=>BN20[Math.min(k,20)-1][1];
+[69,70,71,72,74,76,78,80,82,84,86,88,90,92,94,96,97,98,99].forEach(e=>BN20.push([n10(e-68)+"無量大数",e]));BN20.push(["グーゴル",100]);
+const BMAX=BN20.length,bossName=k=>BN20[Math.min(k,BMAX)-1][0],bossExp=k=>BN20[Math.min(k,BMAX)-1][1];
 const HE6=["臭","水","光","木","炎","闇"];
 const HM=[["ガン見"],["ガン見"],["ガン見"],["ガン見","まばたきしない"],["ガン見","まばたきしない"],["まばたきしない"],["まばたきしない","すぐ後ろにいる"],["すぐ後ろにいる"],["すぐ後ろにいる","めいちゃんしか出ない"],["めいちゃんしか出ない"]];
 const PARTY={img:"b1.jpg",name:"パリピめいちゃん（乱入）",moves:["ポップコーンを投げつける","パリピの圧"]};
 
 const BASE={R:[90,330],SR:[160,560],UR:[280,900],LR:[330,1100]},CRIT={R:.1,SR:.15,UR:.25,LR:.35};
 const sd=i=>((i*9301+49297)%233280)/233280;
-const lvOf=i=>col[i]>0?Math.min(100,lvl[i]||Math.min(col[i],10)):0;
+const lvOf=i=>col[i]>0?Math.min(200,lvl[i]||Math.min(col[i],10)):0;
 const stat=(i,lv,m=1)=>{const r=RAR[i],s=sd(i),g=1+.12*(lv-1);return{atk:Math.round(BASE[r][0]*(.9+.3*s)*g*m),hp:Math.round(BASE[r][1]*(.9+.3*(1-s))*g*m)}};
 const pow=i=>{const s=stat(i,lvOf(i));return s.atk*3+s.hp};
 const owned=()=>Object.keys(col).map(Number).filter(i=>col[i]>0);
-const mcHTML=(i,cls="")=>{const r=RAR[i];if(!(col[i]>0))return `<div class="mc ${r} no"><div class="a">?</div><div class="rk">${r}</div></div>`;const lv=lvOf(i),s=stat(i,lv);return `<div class="mc ${r} ${cls}" data-i="${i}"><div class="a" style="background-image:url(m${i}.jpg)"></div><div class="rk">${r}</div>${elB(EL[i])}<div class="lv">Lv${lv}</div><div class="ps">攻 ${s.atk}<br>体 ${s.hp}</div></div>`};
+const LVT=lv=>lv>100?`真Lv${lv-100}`:`Lv${lv}`;
+const mcHTML=(i,cls="")=>{const r=RAR[i];if(!(col[i]>0))return `<div class="mc ${r} no"><div class="a">?</div><div class="rk">${r}</div></div>`;const lv=lvOf(i),s=stat(i,lv);return `<div class="mc ${r} ${cls}${lv>100?" awk":""}" data-i="${i}"><div class="a" style="background-image:url(m${i}.jpg)"></div><div class="rk">${r}</div>${elB(EL[i])}<div class="lv">${LVT(lv)}</div><div class="ps">攻 ${s.atk}<br>体 ${s.hp}</div></div>`};
 const autoDeck=()=>{deck=owned().sort((a,b)=>pow(b)-pow(a)).slice(0,5);saveB()};
 const chartHTML=()=>`<b>属性の相性</b><br>${elB("炎")}→${elB("木")}→${elB("水")}→${elB("炎")}　有利1.5倍／不利0.7倍<br>${elB("光")}⇄${elB("闇")} お互いに1.5倍　${elB("臭")} 全員に1.2倍で殴るけど、受けるダメージも1.2倍<br>${elB("猫")} 超レア。全員に1.4倍で殴って、受けるダメージは0.8倍`;
 const ORDER=[...POOL.LR,...POOL.UR,...POOL.SR,...POOL.R];
 function renderCards(){
   $("echart").innerHTML=chartHTML();
   deck=deck.filter(i=>col[i]>0);
-  $("cInfo").textContent=`所持 ${owned().length}/${ORDER.length}種　同じカードが出る・バトルに勝つとLvアップ（最大Lv100）`;
+  $("cInfo").textContent=`所持 ${owned().length}/${ORDER.length}種　同じカードが出るとLvアップ／Lv100で覚醒→真めいちゃんLv1〜100`;
   $("deck").innerHTML=Array.from({length:5},(_,k)=>deck[k]!=null?mcHTML(deck[k],"ind"):`<div class="slot">空き</div>`).join("");
   $("coll").innerHTML=ORDER.map(i=>mcHTML(i,deck.includes(i)?"sel":"")).join("");
 }
@@ -595,14 +625,14 @@ $("auto").onclick=()=>{autoDeck();renderCards()};
 const tab=v=>{if(fighting)return;if(v==="B")homeStop();else homeStart();["G","C","B"].forEach(k=>$("t"+k).classList.toggle("on",k===v));$("vC").classList.toggle("on",v==="C");$("vB").classList.toggle("on",v==="B");if(v==="C")renderCards();if(v==="B")renderBattle()};
 $("tG").onclick=()=>tab("G");$("tC").onclick=()=>tab("C");$("tB").onclick=()=>tab("B");
 // ===== バトル =====
-const MB=[1.17,1.54,2.08,2.77,3.55,4.35,5.38,6.13,7.05,8.21,9.25,10.32,11.44,12.6,13.86,15.44,16.45,16.92,17.65,19];
-const mOf=n=>{const x=n/5;if(x<1)return .65+(MB[0]-.65)*x;if(x>=20)return 19*Math.pow(1.02,n-100);const i=Math.floor(x),f=x-i;return MB[i-1]*Math.pow(MB[i]/MB[i-1],f)};
+const MB=[1.15,1.42,1.79,2.2,2.83,3.44,4.25,5.12,6.16,6.97,8.05,9.14,10.29,11.37,12.6,13.95,15.25,16.65,18.02,18.69,18.9,19.08,19.27,19.45,19.64,19.82,20.01,20.19,20.37,20.56,20.74,20.93,21.11,21.29,21.48,21.66,21.85,22.03,22.22,22.4];
+const mOf=n=>{const x=n/5;if(x<1)return .65+(MB[0]-.65)*x;if(x>=40)return 22.4*Math.pow(1.02,n-200);const i=Math.floor(x),f=x-i;return MB[i-1]*Math.pow(MB[i]/MB[i-1],f)};
 const mkEnemies=n=>{const m=mOf(n);
-  if(n%5===0){const k=Math.min(n/5,20),lv=Math.min(9,Math.floor((k-1)/2)),i=rnd(POOL.UR),s=stat(i,1,m);return[{img:`boss_h${k-1}.jpg`,name:bossName(k)+"めいちゃん",bk:k,moves:HM[lv],horror:lv,el:HE6[k%6],i,r:"UR",atk:Math.round(s.atk*1.4),hp:Math.round(s.hp*4.5),boss:1}]}
+  if(n%5===0){const k=Math.min(n/5,BMAX),lv=Math.min(9,Math.floor((k-1)/2)),i=rnd(POOL.UR),s=stat(i,1,m);return[{img:`boss_h${k-1}.jpg`,name:bossName(k)+"めいちゃん",bk:k,moves:HM[lv],horror:lv,el:HE6[k%6],i,r:"UR",atk:Math.round(s.atk*1.4),hp:Math.round(s.hp*4.5),boss:1}]}
   if(n>=3&&Math.random()<.12){const i=rnd(POOL.UR),s=stat(i,1,m);return[{...PARTY,el:"炎",i,r:"UR",atk:Math.round(s.atk*1.3),hp:s.hp*4,boss:1}]}
   const k=Math.min(3+Math.floor(n/4),5);
   return Array.from({length:k},()=>{const x=Math.random()*100,r=x<Math.min(3+n*1.5,30)?"UR":x<Math.min(30+n*3,70)?"SR":"R";const i=rnd(POOL[r]),s=stat(i,1,m);return{i,r,el:EL[i],atk:s.atk,hp:s.hp,name:"敵めいちゃん"}})};
-const uHTML=(u,sd,k)=>`<div class="u ${sd}${u.boss?" boss":""}${u.dark?" dark":""}" id="bu${sd}${k}"><div class="mc ${u.r}"><div class="a" style="background-image:url(${u.img||`m${u.i}.jpg`})"></div><div class="rk">${u.boss?"BOSS":u.r}</div>${elB(u.el)}${u.lv?`<div class="lv">Lv${u.lv}</div>`:""}</div>${u.boss?`<div class="bname">${u.name}</div>`:""}<div class="hp"><i></i></div><div class="num">${u.hp}</div></div>`;
+const uHTML=(u,sd,k)=>`<div class="u ${sd}${u.boss?" boss":""}${u.dark?" dark":""}" id="bu${sd}${k}"><div class="mc ${u.r}${u.lv>100?" awk":""}"><div class="a" style="background-image:url(${u.img||`m${u.i}.jpg`})"></div><div class="rk">${u.boss?"BOSS":u.r}</div>${elB(u.el)}${u.lv?`<div class="lv">${LVT(u.lv)}</div>`:""}</div>${u.boss?`<div class="bname">${u.name}</div>`:""}<div class="hp"><i></i></div><div class="num">${u.hp}</div></div>`;
 function renderBattle(keepE){
   if(!deck.filter(i=>col[i]>0).length&&owned().length)autoDeck();
   deck=deck.filter(i=>col[i]>0);
@@ -614,7 +644,7 @@ function renderBattle(keepE){
   bt={P,E};
   const tp=a=>a.reduce((x,u)=>x+u.atk*3+u.max,0);
   {const hl=E[0].horror;$("forest").style.filter=hl!=null?`brightness(${1-hl*.065}) saturate(${1+hl*.08})`:"";$("vB").classList.toggle("bossbg",!!E[0].boss)}
-  $("bInfo").textContent=`${E[0].boss?`BOSS戦：${E[0].name}${E[0].bk?`（10の${bossExp(E[0].bk)}乗）${E[0].bk>=20?"　★ラスボス":""}`:""}`:`敵 ${E.length}体`}　味方 戦闘力 ${tp(P)} / 敵 ${tp(E)}`;
+  $("bInfo").textContent=`${E[0].boss?`BOSS戦：${E[0].name}${E[0].bk?`（10の${bossExp(E[0].bk)}乗）${E[0].bk>=BMAX?"　★ラスボス":E[0].bk===20?"　★中ボス":""}`:""}`:`敵 ${E.length}体`}　味方 戦闘力 ${tp(P)} / 敵 ${tp(E)}`;
   {const es=[...new Set(E.map(u=>u.el))],good=Object.keys(ADV).filter(k=>es.includes(ADV[k])),bad=Object.keys(ADV).filter(k=>es.includes(k)&&ADV[k]&&false);
    const rc=document.createElement("span");rc.className="reco";rc.innerHTML=`敵の属性：${es.map(elB).join("")}　おすすめ：${good.length?good.map(elB).join(""):"なし"}`;$("bInfo").appendChild(rc)}
   $("eSide").innerHTML=E.map((u,k)=>uHTML(u,"e",k)).join("");
@@ -680,19 +710,41 @@ async function playFx(u,mv,ue,te,cr){
 const voice=u=>{if(u.name.includes("乱入"))return se("vDog",.9);
   if(u.horror!=null)return se(u.horror<3?"vHuman":u.horror<7?"vM1":"vM3",1);
   if(Math.random()<.35)se("vHuman",.85)};
+let sp=0,spWant=false;
+const SPM={R:["全力の寝言",.8],SR:["レンチでぶん殴る",1],UR:["爆音でバラードを歌う",1.3],LR:["めいふぁみ呼び",1.8]};
+const updSp=()=>{$("spi").style.width=Math.min(100,sp)+"%";$("spw").classList.toggle("full",sp>=100&&!spWant);$("spw").classList.toggle("wait",spWant);$("spb").textContent=spWant?"発動待ち…":sp>=100?"必殺技!!":"必殺技"};
+$("spb").onclick=()=>{if(sp>=100&&fighting){spWant=true;updSp()}};
+async function special(P,E){
+  spWant=false;sp=0;updSp();
+  const al=alive(P),ord=["LR","UR","SR","R"],r=ord.find(x=>al.some(u=>u.r===x)),u=al.filter(x=>x.r===r).sort((a,b)=>b.atk-a.atk)[0],[nm,mul]=SPM[r];
+  const c=$("spc");c.className="spc";void c.offsetWidth;
+  c.innerHTML=`<div class="bgk"></div><div class="sub">必殺技</div><div class="ph" style="background-image:url(m${u.i}.jpg)"></div><div class="nm">${nm}</div>`+(r==="LR"?Array.from({length:18},()=>`<div class="fan" style="left:${Math.random()*90}%;animation-delay:${Math.random()*.6}s">${Math.random()<.5?"めいふぁみ":"♡"}</div>`).join(""):"");
+  c.classList.add("on",r);se("crit",1);flash(true);if(r==="UR"||r==="LR")SFX.fan();
+  await sl(1700);c.className="spc";
+  const sum=al.reduce((a,x)=>a+x.atk,0);let tot=0;
+  alive(E).forEach((t,idx)=>{const tk=E.indexOf(t),te=$("bue"+tk),d=Math.round(sum*mul*(.9+Math.random()*.2)*(r==="LR"?1.3:1));t.hp=Math.max(0,t.hp-d);tot+=d;
+    te.querySelector(".hp i").style.width=(t.hp/t.max*100)+"%";te.querySelector(".num").textContent=t.hp;
+    const p=document.createElement("div");p.className="dmg cr";p.textContent=d;te.appendChild(p);setTimeout(()=>p.remove(),900);
+    te.classList.remove("hit");void te.offsetWidth;te.classList.add("hit");if(t.hp===0)te.classList.add("dead");if(r==="SR")t.stun=1});
+  if(r==="UR")al.forEach(x=>{const k=P.indexOf(x),pe=$("bup"+k);x.hp=Math.min(x.max,x.hp+Math.round(x.max*.3));pe.querySelector(".hp i").style.width=(x.hp/x.max*100)+"%";pe.querySelector(".num").textContent=x.hp});
+  shake&&shake();se("hit1",1);
+  $("blog").className="blog cr";$("blog").textContent=`必殺技「${nm}」!! 合計${tot}ダメージ`+(r==="SR"?"　敵はひるんだ！":r==="UR"?"　味方のHPが回復！":r==="LR"?"　めいふぁみが駆けつけた！":"");
+  await sl(900);
+}
 async function act(u,us,k,T,ts){
   const tg=alive(T);if(!tg.length)return;
+  if(u.stun){u.stun=0;$("blog").className="blog";$("blog").textContent=`${u.name}はひるんで動けない！`;await sl(500);return}
   const t=rnd(tg),tk=T.indexOf(t),ue=$("bu"+us+k),te=$("bu"+ts+tk);
   ue.classList.add("go");if(us==="e")voice(u);await sl(170);
   const mv=rnd(u.moves||MOVES[u.r]),cr=Math.random()<CRIT[u.r];
   if(u.r!=="R"||u.boss)await playFx(u,mv,ue,te,cr);
   const em=elMul(u.el,t.el),d=Math.round(u.atk*(.85+Math.random()*.3)*(cr?2:1)*em),eTxt=em>=1.5?"　効果ばつぐん！":em<1?"　いまひとつ…":"";
-  t.hp=Math.max(0,t.hp-d);
+  t.hp=Math.max(0,t.hp-d);sp+=us==="p"?10:8;updSp();
   te.querySelector(".hp i").style.width=(t.hp/t.max*100)+"%";te.querySelector(".num").textContent=t.hp;
   const p=document.createElement("div");p.className="dmg"+(cr?" cr":"")+(em>=1.5?" adv":em<1?" weak":"");p.textContent=(cr?"会心 ":"")+d;te.appendChild(p);setTimeout(()=>p.remove(),900);
   te.classList.remove("hit");void te.offsetWidth;te.classList.add("hit");
   if(cr){se("crit",1);flash()}else se(us==="p"?rnd(["hit1","hit2"]):"hitE",.85);
-  const who=`${us==="p"?NM(u.i):u.name}［${u.boss?"BOSS":u.r}］`;
+  const who=`${us==="p"?(u.lv>100?"真・":"")+NM(u.i):u.name}［${u.boss?"BOSS":u.r}］`;
   $("blog").className="blog"+(cr?" cr":"");
   $("blog").textContent=(cr?`会心！ ${who}の「${mv}」!! ${d}ダメージ`:`${who}の「${mv}」！ ${d}ダメージ`)+eTxt+(t.hp===0?"　撃破！":"");
   if(t.hp===0)te.classList.add("dead");
@@ -760,11 +812,12 @@ function bgmStop(now){
   $("forest").innerHTML=t+`</svg>`;
 })();
 async function fight(){
-  if(fighting||!bt)return;fighting=true;document.body.classList.add("busy");$("bGo").disabled=true;
-  newBus();SFX.don();
+  if(fighting||!bt)return;fighting=true;document.body.classList.add("busy","bf");$("bGo").disabled=true;
+  newBus();SFX.don();sp=0;spWant=false;updSp();
   const {P,E}=bt,boss=E[0].boss;bgmStart(!!boss);if(boss&&(E[0].horror>=5))setTimeout(()=>se("vM2",.9),300);
   while(alive(P).length&&alive(E).length){
     for(let k=0;k<5;k++){
+      if(spWant&&alive(E).length&&alive(P).length)await special(P,E);
       if(P[k]&&P[k].hp>0&&alive(E).length)await act(P[k],"p",k,E,"e");
       const j=boss?0:k;
       if((!boss||k%2===0)&&E[j]&&E[j].hp>0&&alive(P).length)await act(E[j],"e",j,P,"p");
@@ -774,15 +827,20 @@ async function fight(){
   lastWin=alive(P).length>0;
   bgmStop();
   await sl(400);
-  if(lastWin){stage++;saveB();$("rGa").style.display="none";SFX.fan();flash(true);$("rT").textContent=E[0].boss?"BOSS撃破":"WIN";if(E[0].boss)$("rP").dataset.b=E[0].name;$("rT").className="";$("rP").textContent=E[0].boss?(E[0].bk>=20?`${E[0].name}を倒した！ 全ボス制覇！！おめでとう`:`${E[0].name}を倒した！ STAGE ${stage-1} クリア`):`STAGE ${stage-1} クリア！`;$("rNext").textContent="次のステージへ"}
+  if(lastWin){stage++;saveB();$("rGa").style.display="none";SFX.fan();flash(true);$("rT").textContent=E[0].boss?"BOSS撃破":"WIN";if(E[0].boss)$("rP").dataset.b=E[0].name;$("rT").className="";$("rP").textContent=E[0].boss?(E[0].bk>=BMAX?`${E[0].name}を倒した！ 全ボス制覇！！おめでとう`:E[0].bk===20?`${E[0].name}を倒した！ …しかし、めいちゃんはまだ終わらない（〜STAGE 200）`:`${E[0].name}を倒した！ STAGE ${stage-1} クリア`):`STAGE ${stage-1} クリア！`;$("rNext").textContent="次のステージへ"}
   else{SFX.lose();$("rT").textContent="LOSE";$("rT").className="lose";$("rP").textContent="めいちゃんに負けた…。ガチャを引いてカードを強化しよう（同じカードが出るとLvアップ）";$("rNext").textContent="もう一度";$("rGa").style.display=""}
   $("bres").classList.add("on");
-  fighting=false;document.body.classList.remove("busy");
+  fighting=false;document.body.classList.remove("busy","bf");
 }
 $("bGo").onclick=fight;
 $("eAuto").onclick=()=>{if(fighting||!bt)return;const E=bt.E,sc=i=>pow(i)*E.reduce((a,u)=>a+elMul(EL[i],u.el),0)/E.length*(1/(E.reduce((a,u)=>a+elMul(u.el,EL[i]),0)/E.length));
   deck=owned().sort((a,b)=>sc(b)-sc(a)).slice(0,5);saveB();renderBattle(true)};
 $("spd").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("spd").textContent=`速度 x${speed}`};
+function xShare(){const cl=Math.max(0,stage-1),own=owned().length,lr=[35,36].filter(i=>col[i]>0).length;let mx=0;owned().forEach(i=>mx=Math.max(mx,lvOf(i)));
+  const lastB=Math.min(Math.floor(cl/5),BMAX),bt=lastB?`\n${bossName(lastB)}めいちゃん撃破済み`:"";
+  const t=`UTAITE SUPER SUMMONで STAGE ${cl} までクリア！${bt}\n累計 ${total}回召喚／所持 ${own}/${ORDER.length}種／LR ${lr}枚／最高 ${LVT(mx||1)}\n\n絶望的に、めいちゃんしか出ない。\n#めいちゃんガチャ`;
+  window.open("https://x.com/intent/post?text="+encodeURIComponent(t)+"&url="+encodeURIComponent("https://meynico0113.github.io/utaite-super-summon/"),"_blank")}
+$("xS1").onclick=xShare;$("xS2").onclick=xShare;
 $("rGa").onclick=()=>{$("bres").classList.remove("on");tab("G")};
 $("rNext").onclick=()=>{const go=lastWin;$("bres").classList.remove("on");renderBattle();if(go)setTimeout(()=>{if(!fighting)fight()},450)};
 $("rBack").onclick=()=>{$("bres").classList.remove("on");renderBattle()};
