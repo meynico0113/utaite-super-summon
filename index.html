@@ -347,6 +347,22 @@ body.bf .spw{display:flex}
 .title .tg{margin:18px 0 30px;font-weight:900;font-size:clamp(17px,4.6vw,24px);color:#fff;text-shadow:3px 2px 0 #ff2d78,-3px -2px 0 #36e8ff}
 .title button{animation:blink 1.4s ease-in-out infinite;font-size:18px}
 .title.go button{animation:none;background:linear-gradient(180deg,#ffd2e6,#ff5fa2 60%,#c2185b);color:#fff}
+#vB.on{display:flex;flex-direction:column;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 10px calc(70px + env(safe-area-inset-bottom))}
+#vB .vh{flex:none;width:100%;margin:0 auto 4px;padding:6px 10px;gap:4px 8px;flex-wrap:wrap;align-items:center}
+#vB .vh h2{font-size:20px;flex:1;min-width:0;white-space:nowrap}
+#vB .vbt{display:flex;gap:5px;flex:none}
+#vB .vh small{flex-basis:100%;font-size:11px;line-height:1.4;margin:0}
+#vB .reco{display:inline;margin:0 0 0 6px}
+#vB .reco .elb{width:1.5em;height:1.5em;font-size:10px}
+#vB .sbtn{min-height:32px;font-size:12px;padding:0 9px;border-radius:9px}
+#vB #bGo{padding:0 12px;font-size:13px}
+#vB .field{flex:1;min-height:0;justify-content:space-evenly;gap:2px;width:100%}
+#vB .blog{min-height:40px;font-size:13px}
+#vB .blog.cr{font-size:17px}
+#vB .u.boss{width:min(44vw,calc((100dvh - 390px) * .66))}
+#vB .u{width:min(18vw,calc((100dvh - 300px) * .17),124px)}
+#vB .u.boss{width:min(44vw,calc((100dvh - 390px) * .66))}
+#vB .credit{flex:none;font-size:9px;margin:2px 0 0}
 .credit{text-align:center;font-size:11px;color:#ffffff88;margin:18px 0 0}
 .empty{max-width:520px;margin:50px auto;text-align:center;color:#d8c8ee;font-weight:700;line-height:1.8}
 .newb{position:absolute;top:5%;right:6%;font:900 clamp(10px,2.6vw,18px)/1 sans-serif;padding:4px 8px;border-radius:6px;background:#ff3d8b;color:#fff;box-shadow:0 0 10px #ff3d8b;z-index:2}
@@ -415,7 +431,7 @@ body.bf .spw{display:flex}
 </section>
 <section class="view" id="vB">
   <div class="forest" id="forest"></div>
-  <div class="vh"><div><h2 id="bStage">STAGE 1</h2><small id="bInfo"></small></div><div style="display:flex;gap:8px"><button class="sbtn ghost" id="eAuto">属性おまかせ</button><button class="sbtn ghost" id="spd">速度 x1</button><button class="sbtn xsh" id="xS1">𝕏で自慢</button><button class="sbtn" id="bGo">バトル開始</button></div></div>
+  <div class="vh"><h2 id="bStage">STAGE 1</h2><div class="vbt"><button class="sbtn ghost" id="eAuto" title="属性おまかせ">属性</button><button class="sbtn ghost" id="spd">x1</button><button class="sbtn xsh" id="xS1" title="Xで自慢">𝕏</button><button class="sbtn" id="bGo">▶ バトル</button></div><small id="bInfo"></small></div>
   <div class="field" id="field"><div class="bside" id="eSide"></div><div class="blog" id="blog"></div><div class="bside" id="pSide"></div></div>
   <p class="credit">音楽・効果音：魔王魂</p>
   <div class="empty" id="bEmpty">まだカードがありません。<br>「召喚」でめいちゃんを引いてから挑もう。</div>
@@ -644,9 +660,9 @@ function renderBattle(keepE){
   bt={P,E};
   const tp=a=>a.reduce((x,u)=>x+u.atk*3+u.max,0);
   {const hl=E[0].horror;$("forest").style.filter=hl!=null?`brightness(${1-hl*.065}) saturate(${1+hl*.08})`:"";$("vB").classList.toggle("bossbg",!!E[0].boss)}
-  $("bInfo").textContent=`${E[0].boss?`BOSS戦：${E[0].name}${E[0].bk?`（10の${bossExp(E[0].bk)}乗）${E[0].bk>=BMAX?"　★ラスボス":E[0].bk===20?"　★中ボス":""}`:""}`:`敵 ${E.length}体`}　味方 戦闘力 ${tp(P)} / 敵 ${tp(E)}`;
+  $("bInfo").textContent=`${E[0].boss?`BOSS：${E[0].name}${E[0].bk?`（10の${bossExp(E[0].bk)}乗）${E[0].bk>=BMAX?"　★ラスボス":E[0].bk===20?"　★中ボス":""}`:""}`:`敵 ${E.length}体`}　戦力 ${tp(P)} vs ${tp(E)}`;
   {const es=[...new Set(E.map(u=>u.el))],good=Object.keys(ADV).filter(k=>es.includes(ADV[k])),bad=Object.keys(ADV).filter(k=>es.includes(k)&&ADV[k]&&false);
-   const rc=document.createElement("span");rc.className="reco";rc.innerHTML=`敵の属性：${es.map(elB).join("")}　おすすめ：${good.length?good.map(elB).join(""):"なし"}`;$("bInfo").appendChild(rc)}
+   const rc=document.createElement("span");rc.className="reco";rc.innerHTML=`敵${es.map(elB).join("")} → おすすめ${good.length?good.map(elB).join(""):"なし"}`;$("bInfo").appendChild(rc)}
   $("eSide").innerHTML=E.map((u,k)=>uHTML(u,"e",k)).join("");
   $("pSide").innerHTML=P.map((u,k)=>uHTML(u,"p",k)).join("");
   $("blog").className="blog";$("blog").innerHTML=`<span class="vs">VS</span>`;
@@ -835,7 +851,7 @@ async function fight(){
 $("bGo").onclick=fight;
 $("eAuto").onclick=()=>{if(fighting||!bt)return;const E=bt.E,sc=i=>pow(i)*E.reduce((a,u)=>a+elMul(EL[i],u.el),0)/E.length*(1/(E.reduce((a,u)=>a+elMul(u.el,EL[i]),0)/E.length));
   deck=owned().sort((a,b)=>sc(b)-sc(a)).slice(0,5);saveB();renderBattle(true)};
-$("spd").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("spd").textContent=`速度 x${speed}`};
+$("spd").onclick=()=>{speed=speed===1?2:speed===2?4:1;$("spd").textContent=`x${speed}`};
 function xShare(){const cl=Math.max(0,stage-1),own=owned().length,lr=[35,36].filter(i=>col[i]>0).length;let mx=0;owned().forEach(i=>mx=Math.max(mx,lvOf(i)));
   const lastB=Math.min(Math.floor(cl/5),BMAX),bt=lastB?`\n${bossName(lastB)}めいちゃん撃破済み`:"";
   const t=`UTAITE SUPER SUMMONで STAGE ${cl} までクリア！${bt}\n累計 ${total}回召喚／所持 ${own}/${ORDER.length}種／LR ${lr}枚／最高 ${LVT(mx||1)}\n\n絶望的に、めいちゃんしか出ない。\n#めいちゃんガチャ`;
