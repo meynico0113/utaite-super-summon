@@ -446,17 +446,17 @@ body.bf .spw{display:flex}
 const $=id=>document.getElementById(id);
 const POOL={
   LR:[35,36],
-  UR:[0,1,4,18,24,30,43,44,45],
-  SR:[9,12,13,15,16,17,20,22,25,26,27,28,33,37,39,40],
-  R:[2,3,5,6,7,8,10,11,14,19,21,23,29,31,32,34,38,41,42]
+  UR:[0,1,4,18,24,30,43,44,45,47,48,54],
+  SR:[9,12,13,15,16,17,20,22,25,26,27,28,33,37,39,40,46,49,51],
+  R:[2,3,5,6,7,8,10,11,14,19,21,23,29,31,32,34,38,41,42,50,52,53,55,56]
 };
-const EL=["炎","光","水","木","闇","臭","光","水","木","木","木","炎","光","闇","水","炎","闇","炎","光","水","臭","水","光","臭","臭","闇","水","闇","炎","炎","木","臭","炎","水","闇","猫","猫","闇","炎","水","木","光","臭","臭","木","光"];
+const EL=["炎","光","水","木","闇","臭","光","水","木","木","木","炎","光","闇","水","炎","闇","炎","光","水","臭","水","光","臭","臭","闇","水","闇","炎","炎","木","臭","炎","水","闇","猫","猫","闇","炎","水","木","光","臭","臭","木","光","光","闇","水","闇","光","水","木","炎","光","木","臭"];
 const ADV={炎:"木",木:"水",水:"炎",光:"闇",闇:"光"};
 const elMul=(a,d)=>{let m=1;if(a==="猫")m*=1.4;if(d==="猫")m*=.8;if(ADV[a]===d)m=1.5;else if(ADV[d]===a)m=.7;if(a==="臭")m*=1.2;if(d==="臭")m*=1.2;return m};
 const elB=e=>`<div class="elb e${"炎光水木闇臭猫".indexOf(e)}">${e}</div>`;
 const RATE=[["LR",.5],["UR",3],["SR",25],["R",71.5]];
 const STARS={R:"★★★",SR:"★★★★",UR:"★★★★★★",LR:"★★★★★★★"};
-const NM=i=>i===35?"めいちゃん（ちゅんぺいの姿）":i===36?"めいちゃん（ちゃちゃぽんの姿）":i>=43?"めいちゃん（幼少期）":"めいちゃん";
+const NM=i=>i===35?"めいちゃん（ちゅんぺいの姿）":i===36?"めいちゃん（ちゃちゃぽんの姿）":[43,44,45,48,51].includes(i)?"めいちゃん（幼少期）":"めいちゃん";
 const RANK={R:0,SR:1,UR:2,LR:3};
 Object.values(POOL).flat().forEach(i=>{const im=new Image();im.src=`m${i}.jpg`});
 let total=0,got={R:0,SR:0,UR:0};
@@ -555,7 +555,7 @@ const summon=n=>{
   cards.forEach(c=>c.onclick=e=>{e.stopPropagation();if(running)return;$("zoom").innerHTML=c.outerHTML;$("zoom").classList.add("on")});
   $("big").classList.remove("on");$("bigT").textContent=n===1?tier:"";
   st.className="stage";void st.offsetWidth;
-  newBus();homeDuck(true);
+  newBus();homeDuck(true);vo("pull","p",true);
   if(tier==="R"){
     ph("s1");SFX.riser(1.3);
     at(1300,()=>{ph("s3");flash();SFX.boom(false)});
@@ -563,23 +563,23 @@ const summon=n=>{
     reveal(2400);
   }else if(tier==="SR"){
     ph("s1");SFX.riser(1.5);
-    at(1500,()=>{ph("s2");cut("SR確定","SUPER RARE MEYCHAN");SFX.don();SFX.chime("SR")});
+    at(1500,()=>{ph("s2");cut("SR確定","SUPER RARE MEYCHAN");SFX.don();SFX.chime("SR");vo("g_sr","p",true)});
     at(3200,()=>{ph("s3");flash();SFX.boom(false)});
     at(4500,()=>ph("s4"));
     reveal(4600);
   }else{
     ph("s1");SFX.riser(1.5);
-    at(1500,()=>{ph("s2");cut("SR確定","SUPER RARE MEYCHAN");SFX.don();SFX.chime("SR")});   // まずSRに見せかける
+    at(1500,()=>{ph("s2");cut("SR確定","SUPER RARE MEYCHAN");SFX.don();SFX.chime("SR");vo("g_sr","p",true)});   // まずSRに見せかける
     at(2700,()=>{$("cut").className="cut";ph("bo")});              // 暗転
     [2900,3600,4000].forEach(t=>at(t,SFX.beat));
-    at(4300,()=>{flash(true);ph("rb");cut("UR昇格!!","ULTRA RARE",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.7)});
+    at(4300,()=>{flash(true);ph("rb");cut("UR昇格!!","ULTRA RARE",true);vo("g_ur","p",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.7)});
     at(6000,()=>{ph("rb");cut("UR確定","MEYCHAN 100%",true);SFX.don();SFX.chime("SR")});
     at(7600,()=>{$("cut").className="cut";sweep();SFX.whoosh();SFX.riser(1.5)});
     const X=tier==="LR"?3600:0;
     if(tier==="LR"){
       at(9100,()=>{$("qq").textContent="……まだ？";ph("bo")});
       [9300,9800,10200,10500].forEach(t=>at(t,SFX.beat));
-      at(10900,()=>{flash(true);ph("rb");cut("LR降臨!!","LEGEND RARE",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.6)});
+      at(10900,()=>{flash(true);ph("rb");cut("LR降臨!!","LEGEND RARE",true);vo("g_lr","p",true);SFX.shatter();SFX.don();SFX.fan();SFX.riser(1.6)});
     }
     at(9100+X,()=>{ph("s3");flash(true);SFX.boom(true)});
     at(9400+X,()=>{flash();SFX.don()});
@@ -587,6 +587,7 @@ const summon=n=>{
     at(11200+X,()=>ph("s4"));
     reveal(11300+X);
   }
+  if(ps.some(p=>p.up===101))at((tier==="R"?2400:tier==="SR"?4600:11300+(tier==="LR"?3600:0))+700,()=>vo("awake","p",true));
 };
 $("p1").onclick=()=>summon(1);
 $("p10").onclick=()=>summon(10);
@@ -612,7 +613,8 @@ const BN20=[["十",1],["百",2],["千",3],["万",4],["億",8],["兆",12],["京",
 const BMAX=BN20.length,bossName=k=>BN20[Math.min(k,BMAX)-1][0],bossExp=k=>BN20[Math.min(k,BMAX)-1][1];
 const HE6=["臭","水","光","木","炎","闇"];
 const HM=[["ガン見"],["ガン見"],["ガン見"],["ガン見","まばたきしない"],["ガン見","まばたきしない"],["まばたきしない"],["まばたきしない","すぐ後ろにいる"],["すぐ後ろにいる"],["すぐ後ろにいる","めいちゃんしか出ない"],["めいちゃんしか出ない"]];
-const PARTY={img:"b1.jpg",name:"パリピめいちゃん（乱入）",moves:["ポップコーンを投げつける","パリピの圧"]};
+const PARTY={img:"b1.jpg",name:"パリピめいちゃん（乱入）",moves:["ポップコーンを投げつける","パリピの圧"],el:"炎"};
+const INTR=[PARTY,{img:"b2.jpg",name:"全身タイツめいちゃん（乱入）",moves:["白塗りで迫る","無言のピース","タイツの締めつけ"],el:"光"},{img:"b3.jpg",name:"姫めいちゃん（乱入）",moves:["上目遣い","お祈りポーズ","姫の圧"],el:"闇"}];
 
 const BASE={R:[90,330],SR:[160,560],UR:[280,900],LR:[330,1100]},CRIT={R:.1,SR:.15,UR:.25,LR:.35};
 const sd=i=>((i*9301+49297)%233280)/233280;
@@ -645,7 +647,7 @@ const MB=[1.15,1.42,1.79,2.2,2.83,3.44,4.25,5.12,6.16,6.97,8.05,9.14,10.29,11.37
 const mOf=n=>{const x=n/5;if(x<1)return .65+(MB[0]-.65)*x;if(x>=40)return 22.4*Math.pow(1.02,n-200);const i=Math.floor(x),f=x-i;return MB[i-1]*Math.pow(MB[i]/MB[i-1],f)};
 const mkEnemies=n=>{const m=mOf(n);
   if(n%5===0){const k=Math.min(n/5,BMAX),lv=Math.min(9,Math.floor((k-1)/2)),i=rnd(POOL.UR),s=stat(i,1,m);return[{img:`boss_h${k-1}.jpg`,name:bossName(k)+"めいちゃん",bk:k,moves:HM[lv],horror:lv,el:HE6[k%6],i,r:"UR",atk:Math.round(s.atk*1.4),hp:Math.round(s.hp*4.5),boss:1}]}
-  if(n>=3&&Math.random()<.12){const i=rnd(POOL.UR),s=stat(i,1,m);return[{...PARTY,el:"炎",i,r:"UR",atk:Math.round(s.atk*1.3),hp:s.hp*4,boss:1}]}
+  if(n>=3&&Math.random()<.15){const i=rnd(POOL.UR),s=stat(i,1,m);return[{...rnd(INTR),i,r:"UR",atk:Math.round(s.atk*1.3),hp:s.hp*4,boss:1}]}
   const k=Math.min(3+Math.floor(n/4),5);
   return Array.from({length:k},()=>{const x=Math.random()*100,r=x<Math.min(3+n*1.5,30)?"UR":x<Math.min(30+n*3,70)?"SR":"R";const i=rnd(POOL[r]),s=stat(i,1,m);return{i,r,el:EL[i],atk:s.atk,hp:s.hp,name:"敵めいちゃん"}})};
 const uHTML=(u,sd,k)=>`<div class="u ${sd}${u.boss?" boss":""}${u.dark?" dark":""}" id="bu${sd}${k}"><div class="mc ${u.r}${u.lv>100?" awk":""}"><div class="a" style="background-image:url(${u.img||`m${u.i}.jpg`})"></div><div class="rk">${u.boss?"BOSS":u.r}</div>${elB(u.el)}${u.lv?`<div class="lv">${LVT(u.lv)}</div>`:""}</div>${u.boss?`<div class="bname">${u.name}</div>`:""}<div class="hp"><i></i></div><div class="num">${u.hp}</div></div>`;
@@ -723,9 +725,10 @@ async function playFx(u,mv,ue,te,cr){
   f(ctr(ue),ctr(te),u);
   await sl(mv==="マイク投げ"?420:330);
 }
-const voice=u=>{if(u.name.includes("乱入"))return se("vDog",.9);
-  if(u.horror!=null)return se(u.horror<3?"vHuman":u.horror<7?"vM1":"vM3",1);
-  if(Math.random()<.35)se("vHuman",.85)};
+const EV=["e_a1","e_a2","e_b1","e_b2","e_b3","e_c1","e_c2","e_c3"];
+const voice=u=>{if(u.name.includes("パリピ"))return se("vDog",.9);
+  if(u.horror!=null)return Math.random()<.5?vo("e_boss","e",true):se(u.horror<3?"vHuman":u.horror<7?"vM1":"vM3",1);
+  if(Math.random()<.55)vo(rnd(EV),"e")};
 let sp=0,spWant=false;
 const SPM={R:["全力の寝言",.8],SR:["レンチでぶん殴る",1],UR:["爆音でバラードを歌う",1.3],LR:["めいふぁみ呼び",1.8]};
 const updSp=()=>{$("spi").style.width=Math.min(100,sp)+"%";$("spw").classList.toggle("full",sp>=100&&!spWant);$("spw").classList.toggle("wait",spWant);$("spb").textContent=spWant?"発動待ち…":sp>=100?"必殺技!!":"必殺技"};
@@ -735,7 +738,7 @@ async function special(P,E){
   const al=alive(P),ord=["LR","UR","SR","R"],r=ord.find(x=>al.some(u=>u.r===x)),u=al.filter(x=>x.r===r).sort((a,b)=>b.atk-a.atk)[0],[nm,mul]=SPM[r];
   const c=$("spc");c.className="spc";void c.offsetWidth;
   c.innerHTML=`<div class="bgk"></div><div class="sub">必殺技</div><div class="ph" style="background-image:url(m${u.i}.jpg)"></div><div class="nm">${nm}</div>`+(r==="LR"?Array.from({length:18},()=>`<div class="fan" style="left:${Math.random()*90}%;animation-delay:${Math.random()*.6}s">${Math.random()<.5?"めいふぁみ":"♡"}</div>`).join(""):"");
-  c.classList.add("on",r);se("crit",1);flash(true);if(r==="UR"||r==="LR")SFX.fan();
+  c.classList.add("on",r);se("crit",1);vo({R:"sp_r",SR:"sp_sr",UR:"sp_ur",LR:"sp_lr"}[r],"p",true);flash(true);if(r==="UR"||r==="LR")SFX.fan();
   await sl(1700);c.className="spc";
   const sum=al.reduce((a,x)=>a+x.atk,0);let tot=0;
   alive(E).forEach((t,idx)=>{const tk=E.indexOf(t),te=$("bue"+tk),d=Math.round(sum*mul*(.9+Math.random()*.2)*(r==="LR"?1.3:1));t.hp=Math.max(0,t.hp-d);tot+=d;
@@ -753,6 +756,7 @@ async function act(u,us,k,T,ts){
   const t=rnd(tg),tk=T.indexOf(t),ue=$("bu"+us+k),te=$("bu"+ts+tk);
   ue.classList.add("go");if(us==="e")voice(u);await sl(170);
   const mv=rnd(u.moves||MOVES[u.r]),cr=Math.random()<CRIT[u.r];
+  if(us==="p"){if(cr)vo(rnd(["crit1","crit2","crit3"]),"p",true);else if(Math.random()<.7)vo(u.r==="R"?rnd(["atk1","atk2","atk3","atk4","atk5"]):rnd(["atk_s1","atk_s2","atk_s3"]))}
   if(u.r!=="R"||u.boss)await playFx(u,mv,ue,te,cr);
   const em=elMul(u.el,t.el),d=Math.round(u.atk*(.85+Math.random()*.3)*(cr?2:1)*em),eTxt=em>=1.5?"　効果ばつぐん！":em<1?"　いまひとつ…":"";
   t.hp=Math.max(0,t.hp-d);sp+=us==="p"?10:8;updSp();
@@ -764,15 +768,20 @@ async function act(u,us,k,T,ts){
   $("blog").className="blog"+(cr?" cr":"");
   $("blog").textContent=(cr?`会心！ ${who}の「${mv}」!! ${d}ダメージ`:`${who}の「${mv}」！ ${d}ダメージ`)+eTxt+(t.hp===0?"　撃破！":"");
   if(t.hp===0)te.classList.add("dead");
+  if(us==="e")setTimeout(()=>{if(t.hp===0)vo(rnd(["down1","down2"]),"p",true);else if(Math.random()<.4)vo(rnd(["hurt1","hurt2","hurt3"]))},120);
+  else if(t.hp===0)setTimeout(()=>vo(rnd(["e_down1","e_down2"]),"e",true),120);
   await sl(170);ue.classList.remove("go");await sl(330);
 }
 
 // ===== 戦闘BGM（Web Audioで生成） =====
 // ===== 魔王魂の音源（ファイル） =====
-const AUD={title:"bgm_title.mp3",home:"bgm_home.mp3",bgm:"bgm_battle.mp3",crit:"se_crit.mp3",hitE:"se_hit_e.mp3",hit1:"se_hit1.mp3",hit2:"se_hit2.mp3",vHuman:"vo_human.mp3",vDog:"vo_dog.mp3",vM1:"vo_m1.mp3",vM2:"vo_m2.mp3",vM3:"vo_m3.mp3"},RAW={},BUF={};
+const AUD={title:"bgm_title.mp3",home:"bgm_home.mp3",bgm:"bgm_battle.mp3",crit:"se_crit.mp3",hitE:"se_hit_e.mp3",hit1:"se_hit1.mp3",hit2:"se_hit2.mp3",vHuman:"vo_human.mp3",vDog:"vo_dog.mp3",vM1:"vo_m1.mp3",vM2:"vo_m2.mp3",vM3:"vo_m3.mp3","atk1":"mv_atk1.mp3","atk2":"mv_atk2.mp3","atk3":"mv_atk3.mp3","atk4":"mv_atk4.mp3","atk5":"mv_atk5.mp3","atk_s1":"mv_atk_s1.mp3","atk_s2":"mv_atk_s2.mp3","atk_s3":"mv_atk_s3.mp3","awake":"mv_awake.mp3","boss1":"mv_boss1.mp3","boss2":"mv_boss2.mp3","crit1":"mv_crit1.mp3","crit2":"mv_crit2.mp3","crit3":"mv_crit3.mp3","down1":"mv_down1.mp3","down2":"mv_down2.mp3","e_a1":"mv_e_a1.mp3","e_a2":"mv_e_a2.mp3","e_b1":"mv_e_b1.mp3","e_b2":"mv_e_b2.mp3","e_b3":"mv_e_b3.mp3","e_boss":"mv_e_boss.mp3","e_c1":"mv_e_c1.mp3","e_c2":"mv_e_c2.mp3","e_c3":"mv_e_c3.mp3","e_down1":"mv_e_down1.mp3","e_down2":"mv_e_down2.mp3","g_lr":"mv_g_lr.mp3","g_sr":"mv_g_sr.mp3","g_ur":"mv_g_ur.mp3","hurt1":"mv_hurt1.mp3","hurt2":"mv_hurt2.mp3","hurt3":"mv_hurt3.mp3","lose2":"mv_lose2.mp3","pull":"mv_pull.mp3","sp_lr":"mv_sp_lr.mp3","sp_r":"mv_sp_r.mp3","sp_sr":"mv_sp_sr.mp3","sp_ur":"mv_sp_ur.mp3","start1":"mv_start1.mp3","start2":"mv_start2.mp3","v_title":"mv_title.mp3","win1":"mv_win1.mp3","win2":"mv_win2.mp3"},RAW={},BUF={};
 ac();
 Object.entries(AUD).forEach(([k,u])=>{fetch(u).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){RAW[k]=b;decodeAll()}}).catch(()=>{})});
 function decodeAll(){if(!AC)return;Object.keys(RAW).forEach(k=>{if(BUF[k]||RAW[k]==="busy")return;const b=RAW[k];RAW[k]="busy";AC.decodeAudioData(b,d=>{BUF[k]=d},()=>{})})}
+const VO={p:null,e:null};
+const vo=(k,ch="p",prio=false,vol=1)=>{if(!AC||muted||!BUF[k])return false;const c=VO[ch];if(c&&!c.done){if(!prio)return false;try{c.s.stop()}catch(e){}}
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=vol;s.connect(g);g.connect(AC.destination);const o={s,done:false};s.onended=()=>o.done=true;VO[ch]=o;s.start();return true};
 const se=(k,vol=.9)=>{if(!AC||!bus||!BUF[k])return false;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=vol;s.connect(g);g.connect(bus);s.start();return true};
 // ホーム（ガチャ・カード画面）のBGM
 function homeStart(){
@@ -791,7 +800,7 @@ function titleStart(){if(!ac())return;decodeAll();tOn=true;const go=n=>{if(!tOn|
 function titleStop(){tOn=false;if(tS){const s2=tS,g=tG;tS=null;tG=null;g.gain.setTargetAtTime(0,AC.currentTime,.4);setTimeout(()=>{try{s2.stop()}catch(e){}},2000)}}
 let tStage=0;
 $("title").addEventListener("click",()=>{
-  if(tStage===0){tStage=1;titleStart();$("title").classList.add("go");$("tStart").textContent="はじめる";return}
+  if(tStage===0){tStage=1;titleStart();setTimeout(()=>vo("v_title","p",true),350);$("title").classList.add("go");$("tStart").textContent="はじめる";return}
   if(tStage===1){tStage=2;$("title").classList.add("off");titleStop();homeStart()}
 });
 let bgmWant=false;
@@ -830,7 +839,7 @@ function bgmStop(now){
 async function fight(){
   if(fighting||!bt)return;fighting=true;document.body.classList.add("busy","bf");$("bGo").disabled=true;
   newBus();SFX.don();sp=0;spWant=false;updSp();
-  const {P,E}=bt,boss=E[0].boss;bgmStart(!!boss);if(boss&&(E[0].horror>=5))setTimeout(()=>se("vM2",.9),300);
+  const {P,E}=bt,boss=E[0].boss;bgmStart(!!boss);setTimeout(()=>vo(boss?rnd(["boss1","boss2"]):rnd(["start1","start2"]),"p",true),150);if(boss&&(E[0].horror>=5))setTimeout(()=>se("vM2",.9),300);
   while(alive(P).length&&alive(E).length){
     for(let k=0;k<5;k++){
       if(spWant&&alive(E).length&&alive(P).length)await special(P,E);
@@ -843,8 +852,8 @@ async function fight(){
   lastWin=alive(P).length>0;
   bgmStop();
   await sl(400);
-  if(lastWin){stage++;saveB();$("rGa").style.display="none";SFX.fan();flash(true);$("rT").textContent=E[0].boss?"BOSS撃破":"WIN";if(E[0].boss)$("rP").dataset.b=E[0].name;$("rT").className="";$("rP").textContent=E[0].boss?(E[0].bk>=BMAX?`${E[0].name}を倒した！ 全ボス制覇！！おめでとう`:E[0].bk===20?`${E[0].name}を倒した！ …しかし、めいちゃんはまだ終わらない（〜STAGE 200）`:`${E[0].name}を倒した！ STAGE ${stage-1} クリア`):`STAGE ${stage-1} クリア！`;$("rNext").textContent="次のステージへ"}
-  else{SFX.lose();$("rT").textContent="LOSE";$("rT").className="lose";$("rP").textContent="めいちゃんに負けた…。ガチャを引いてカードを強化しよう（同じカードが出るとLvアップ）";$("rNext").textContent="もう一度";$("rGa").style.display=""}
+  if(lastWin){stage++;saveB();vo(rnd(["win1","win2"]),"p",true);$("rGa").style.display="none";SFX.fan();flash(true);$("rT").textContent=E[0].boss?"BOSS撃破":"WIN";if(E[0].boss)$("rP").dataset.b=E[0].name;$("rT").className="";$("rP").textContent=E[0].boss?(E[0].bk>=BMAX?`${E[0].name}を倒した！ 全ボス制覇！！おめでとう`:E[0].bk===20?`${E[0].name}を倒した！ …しかし、めいちゃんはまだ終わらない（〜STAGE 200）`:`${E[0].name}を倒した！ STAGE ${stage-1} クリア`):`STAGE ${stage-1} クリア！`;$("rNext").textContent="次のステージへ"}
+  else{SFX.lose();$("rT").textContent="LOSE";$("rT").className="lose";$("rP").textContent="めいちゃんに負けた…。ガチャを引いてカードを強化しよう（同じカードが出るとLvアップ）";$("rNext").textContent="もう一度";$("rGa").style.display="";vo("lose2","p",true)}
   $("bres").classList.add("on");
   fighting=false;document.body.classList.remove("busy","bf");
 }
