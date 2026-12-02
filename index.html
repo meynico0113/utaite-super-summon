@@ -527,6 +527,8 @@ button.ten{background:linear-gradient(180deg,#ff8ac0,#ff3d8b 55%,#a8125a)!import
 .deck .mc .lv{top:4px!important;right:3px!important;font-size:10px!important;padding:0 3px}
 .deck .mc .rk{font-size:14px!important;left:4px!important;top:4px!important}
 .deck .mc .lv{background:none!important;padding:0!important;font-size:10px!important;text-shadow:0 0 3px #000,0 0 3px #000!important}
+.shToast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;background:#ff3d8b;color:#fff;font-weight:900;font-size:13px;padding:10px 14px;border-radius:10px;width:min(90vw,420px);text-align:center;box-shadow:0 6px 20px #0008}
+#shImg{-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 </style>
 </head>
 <body>
@@ -598,7 +600,7 @@ button.ten{background:linear-gradient(180deg,#ff8ac0,#ff3d8b 55%,#a8125a)!import
   <div class="empty" id="bEmpty">まだカードがありません。<br>「召喚」でめいちゃんを引いてから挑もう。</div>
 </section>
 <div id="fx"></div>
-<div class="shareM" id="shareM"><div class="shBox"><h3>結果をシェア</h3><img id="shImg" alt=""><div class="shBtns"><button id="shX">画像つきでシェア</button><button id="shSave" class="ghost">画像を保存</button><button id="shTxt" class="ghost">テキストだけ𝕏に投稿</button><button id="shClose" class="ghost">とじる</button></div><p class="shNote">iPhoneは「画像つきでシェア」→ 一覧から𝕏を選ぶと画像も一緒に投稿できます</p></div></div>
+<div class="shareM" id="shareM"><div class="shBox"><h3>結果をシェア</h3><img id="shImg" alt=""><div class="shBtns"><button id="shX">画像つきでシェア</button><button id="shTxt" class="ghost">𝕏に投稿（文章）</button><button id="shSave" class="ghost">画像を保存</button><button id="shClose" class="ghost">とじる</button></div><p class="shNote">「画像つきでシェア」→ 出てきた一覧から𝕏を選ぶと画像つきで投稿できます。<br>うまくいかないときは、画像を<b>長押しして保存</b> →「𝕏に投稿」→ 保存した画像を添付してね</p></div></div>
 <div class="bres" id="bres"><div><h3 id="rT">WIN</h3><p id="rP"></p><div class="bbar"><button id="rGa" style="display:none">ガチャを引く</button><button id="rNext">次のステージへ</button><button class="xsh" id="xS2">𝕏で自慢</button><button class="ghost" id="rBack">閉じる</button></div></div></div>
 <div class="zoom" id="zoom"></div>
 
@@ -653,7 +655,7 @@ const noise=(dur,vol,ft,f1,f2,delay=0,up=false)=>{if(!AC||!bus||!NZ)return;const
 const uiSE=k=>{if(!AC||muted)return;const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination);
   const o=AC.createOscillator();o.type="triangle";
   if(k==="tab"){o.frequency.setValueAtTime(600,t);o.frequency.exponentialRampToValueAtTime(1400,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.14)}
-  else if(k==="big"){o.type="square";o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.18)}
+  else if(k==="big"){if(playS("sx_ok",.8,0,true))return;o.type="square";o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1320,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.18)}
   else{o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.06)}
   o.connect(g);o.start(t);o.stop(t+.25)};
 document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;try{ac()}catch(_){}uiSE(b.closest(".nav")?"tab":(b.id==="p1"||b.id==="p10"||b.id==="bGo")?"big":"tap")},true);
@@ -955,13 +957,15 @@ async function act(u,us,k,T,ts){
 
 // ===== 戦闘BGM（Web Audioで生成） =====
 // ===== 魔王魂の音源（ファイル） =====
-const AUD={title:"bgm_title.mp3",home:"bgm_home.mp3",bgm:"bgm_battle.mp3",crit:"se_crit.mp3",hitE:"se_hit_e.mp3",hit1:"se_hit1.mp3",hit2:"se_hit2.mp3",vHuman:"vo_human.mp3",vDog:"vo_dog.mp3",vM1:"vo_m1.mp3",vM2:"vo_m2.mp3",vM3:"vo_m3.mp3","atk1":"mv_atk1.mp3","atk2":"mv_atk2.mp3","atk3":"mv_atk3.mp3","atk4":"mv_atk4.mp3","atk5":"mv_atk5.mp3","atk_s1":"mv_atk_s1.mp3","atk_s2":"mv_atk_s2.mp3","atk_s3":"mv_atk_s3.mp3","awake":"mv_awake.mp3","boss1":"mv_boss1.mp3","boss2":"mv_boss2.mp3","crit1":"mv_crit1.mp3","crit2":"mv_crit2.mp3","crit3":"mv_crit3.mp3","down1":"mv_down1.mp3","down2":"mv_down2.mp3","e_a1":"mv_e_a1.mp3","e_a2":"mv_e_a2.mp3","e_b1":"mv_e_b1.mp3","e_b2":"mv_e_b2.mp3","e_b3":"mv_e_b3.mp3","e_boss":"mv_e_boss.mp3","e_c1":"mv_e_c1.mp3","e_c2":"mv_e_c2.mp3","e_c3":"mv_e_c3.mp3","e_down1":"mv_e_down1.mp3","e_down2":"mv_e_down2.mp3","g_lr":"mv_g_lr.mp3","g_sr":"mv_g_sr.mp3","g_ur":"mv_g_ur.mp3","hurt1":"mv_hurt1.mp3","hurt2":"mv_hurt2.mp3","hurt3":"mv_hurt3.mp3","lose2":"mv_lose2.mp3","pull":"mv_pull.mp3","sp_lr":"mv_sp_lr.mp3","sp_r":"mv_sp_r.mp3","sp_sr":"mv_sp_sr.mp3","sp_ur":"mv_sp_ur.mp3","start1":"mv_start1.mp3","start2":"mv_start2.mp3","v_title":"mv_title.mp3","win1":"mv_win1.mp3","win2":"mv_win2.mp3"},RAW={},BUF={};
+const AUD={sx_ok:"sx_ok.mp3",sx_riser:"sx_riser.mp3",sx_don:"sx_don.mp3",sx_beat:"sx_beat.mp3",sx_shatter:"sx_shatter.mp3",sx_boom:"sx_boom.mp3",sx_fan:"sx_fan.mp3",sx_whoosh:"sx_whoosh.mp3",sx_flip:"sx_flip.mp3",sx_stamp:"sx_stamp.mp3",sx_slash:"sx_slash.mp3",sx_lose:"sx_lose.mp3",title:"bgm_title.mp3",home:"bgm_home.mp3",bgm:"bgm_battle.mp3",crit:"se_crit.mp3",hitE:"se_hit_e.mp3",hit1:"se_hit1.mp3",hit2:"se_hit2.mp3",vHuman:"vo_human.mp3",vDog:"vo_dog.mp3",vM1:"vo_m1.mp3",vM2:"vo_m2.mp3",vM3:"vo_m3.mp3","atk1":"mv_atk1.mp3","atk2":"mv_atk2.mp3","atk3":"mv_atk3.mp3","atk4":"mv_atk4.mp3","atk5":"mv_atk5.mp3","atk_s1":"mv_atk_s1.mp3","atk_s2":"mv_atk_s2.mp3","atk_s3":"mv_atk_s3.mp3","awake":"mv_awake.mp3","boss1":"mv_boss1.mp3","boss2":"mv_boss2.mp3","crit1":"mv_crit1.mp3","crit2":"mv_crit2.mp3","crit3":"mv_crit3.mp3","down1":"mv_down1.mp3","down2":"mv_down2.mp3","e_a1":"mv_e_a1.mp3","e_a2":"mv_e_a2.mp3","e_b1":"mv_e_b1.mp3","e_b2":"mv_e_b2.mp3","e_b3":"mv_e_b3.mp3","e_boss":"mv_e_boss.mp3","e_c1":"mv_e_c1.mp3","e_c2":"mv_e_c2.mp3","e_c3":"mv_e_c3.mp3","e_down1":"mv_e_down1.mp3","e_down2":"mv_e_down2.mp3","g_lr":"mv_g_lr.mp3","g_sr":"mv_g_sr.mp3","g_ur":"mv_g_ur.mp3","hurt1":"mv_hurt1.mp3","hurt2":"mv_hurt2.mp3","hurt3":"mv_hurt3.mp3","lose2":"mv_lose2.mp3","pull":"mv_pull.mp3","sp_lr":"mv_sp_lr.mp3","sp_r":"mv_sp_r.mp3","sp_sr":"mv_sp_sr.mp3","sp_ur":"mv_sp_ur.mp3","start1":"mv_start1.mp3","start2":"mv_start2.mp3","v_title":"mv_title.mp3","win1":"mv_win1.mp3","win2":"mv_win2.mp3"},RAW={},BUF={};
 ac();
 Object.entries(AUD).forEach(([k,u])=>{fetch(u).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b){RAW[k]=b;decodeAll()}}).catch(()=>{})});
 function decodeAll(){if(!AC)return;Object.keys(RAW).forEach(k=>{if(BUF[k]||RAW[k]==="busy")return;const b=RAW[k];RAW[k]="busy";AC.decodeAudioData(b,d=>{BUF[k]=d},()=>{})})}
 const VO={p:null,e:null};
 const vo=(k,ch="p",prio=false,vol=1)=>{if(!AC||muted||!BUF[k])return false;const c=VO[ch];if(c&&!c.done){if(!prio)return false;try{c.s.stop()}catch(e){}}
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=vol;s.connect(g);g.connect(AC.destination);const o={s,done:false};s.onended=()=>o.done=true;VO[ch]=o;s.start();return true};
+const playS=(k,vol=.9,max=0,direct=false)=>{if(!AC||muted||!BUF[k])return false;const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime;s.buffer=BUF[k];g.gain.value=vol;s.connect(g);g.connect(direct||!bus?AC.destination:bus);s.start();if(max&&max<BUF[k].duration){g.gain.setValueAtTime(vol,t+max);g.gain.linearRampToValueAtTime(0,t+max+.25);s.stop(t+max+.3)}return true};
+["riser","don","beat","shatter","boom","fan","whoosh","flip","stamp","slash","lose"].forEach(k=>{const o=SFX[k];SFX[k]=(...a)=>{const v=k==="boom"?(a[0]?1:.8):k==="beat"?1:.85;if(!playS("sx_"+k,v,k==="riser"?(a[0]||1.5)+.25:k==="beat"?.6:0))o(...a)}});
 const se=(k,vol=.9)=>{if(!AC||!bus||!BUF[k])return false;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[k];g.gain.value=vol;s.connect(g);g.connect(bus);s.start();return true};
 // ホーム（ガチャ・カード画面）のBGM
 function homeStart(){
@@ -1045,16 +1049,16 @@ const SHARE_URL="https://meynico0113.github.io/utaite-super-summon/";
 function shareData(){const cl=Math.max(0,stage-1),own=owned().length,lr=[35,36].filter(i=>col[i]>0).length;let mx=0;owned().forEach(i=>mx=Math.max(mx,lvOf(i)));
   const lastB=Math.min(Math.floor(cl/5),BMAX);return{cl,own,lr,mx:mx||1,lastB,boss:lastB?bossName(lastB)+"めいちゃん":"まだなし"}}
 function shareText(d){return `UTAITE SUPER SUMMONで STAGE ${d.cl} までクリア！【${rankOf(d.cl)[1]}ランク】${d.lastB?`\n${d.boss}撃破済み`:""}\n累計 ${total}回召喚／コンプ率 ${Math.round(d.own/ORDER.length*100)}%／最高 ${LVT(d.mx)}\n\n絶望的に、めいちゃんしか出ない。\n#めいちゃんガチャ\n${SHARE_URL}`}
-const ldImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const ldImg=src=>new Promise(r=>{const im=new Image();const tm=setTimeout(()=>r(null),4000);im.onload=()=>{clearTimeout(tm);r(im)};im.onerror=()=>{clearTimeout(tm);r(null)};im.src=src});
 const RANKS=[[0,"BRONZE",["#b87333","#e8a36a","#7a4a20"]],[25,"SILVER",["#e8eef5","#9aa8b8","#5a6878"]],[50,"GOLD",["#fff3b0","#e8b23a","#8a5a12"]],[100,"PLATINUM",["#ffffff","#bfe8ff","#7ab8d8"]],[200,"DIAMOND",["#e8ffff","#36e8ff","#3d7bff"]],[300,"RAINBOW",["#ff3d8b","#ffb300","#ffe46a","#3ddc84","#36e8ff","#b14dff"]]];
 const rankOf=cl=>{let r=RANKS[0];RANKS.forEach(x=>{if(cl>=x[0])r=x});return r};
 async function makeShareImg(){const d=shareData(),W=1200,H=675,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   const [,rn,rc]=rankOf(d.cl),rainbow=rc.length>3,comp=Math.round(d.own/ORDER.length*100);
   const bt=d.lastB?d.boss:"まだボス未撃破",JTXT="撃破累計召喚最高コンプ率絶望的に、めいちゃんしか出ない。#めいちゃんガチャ回種"+bt;
-  try{await Promise.all([document.fonts.load('100px "Bebas Neue"',"STAGE0123456789RANKDEFEATED%/"+rn),document.fonts.load('40px "Dela Gothic One"',JTXT)])}catch(e){}
+  const TO=ms=>new Promise(r=>setTimeout(r,ms));try{await Promise.race([TO(1800),Promise.all([document.fonts.load('100px "Bebas Neue"',"STAGE0123456789RANKDEFEATED%/"+rn),document.fonts.load('40px "Dela Gothic One"',JTXT)])])}catch(e){}
   const FE='"Bebas Neue","Oswald",Impact,"Arial Narrow",sans-serif',FJ='"Dela Gothic One","Noto Sans CJK JP","Hiragino Sans",sans-serif';
   const grad=(x0,y0,x1,y1,cs=rc)=>{const g=x.createLinearGradient(x0,y0,x1,y1);cs.forEach((cc,k)=>g.addColorStop(k/(cs.length-1),cc));return g};
-  try{await document.fonts.ready}catch(e){}
+  try{await Promise.race([TO(800),document.fonts.ready])}catch(e){}
   const RG={R:["#ffffff","#bfe3ff","#5b8bd9"],SR:["#ffffff","#ffe46a","#c98a12"],UR:["#ffffff","#ffe46a","#ff8a3d","#ff3d8b"],LR:["#ff3d8b","#ffb300","#ffe46a","#3ddc84","#36e8ff","#b14dff"]},RGL={R:"#6aa8ff",SR:"#ffb300",UR:"#ff3d8b",LR:"#b14dff"};
   const fancy=(t,px,py,size,cols,glow,horiz)=>{x.save();x.font=`${size}px ${FE}`;x.lineJoin="round";x.lineWidth=Math.max(3,size*.16);x.strokeStyle="#000";x.strokeText(t,px,py);
     const w=x.measureText(t).width;x.fillStyle=horiz?grad(px,0,px+w,0,cols):grad(0,py-size*.8,0,py,cols);x.shadowColor=glow;x.shadowBlur=size*.45;x.fillText(t,px,py);x.shadowBlur=0;x.fillText(t,px,py);x.restore();return w};
@@ -1114,11 +1118,13 @@ async function makeShareImg(){const d=shareData(),W=1200,H=675,c=document.create
   return new Promise(r=>c.toBlob(b=>r({blob:b,url:c.toDataURL("image/png"),d}),"image/png"))}
 async function xShare(){const m=$("shareM");m.classList.add("on");$("shImg").src="";$("shImg").alt="作成中…";const res=await makeShareImg();window.__shr=res;$("shImg").src=res.url}
 $("xS1").onclick=xShare;$("xS2").onclick=xShare;
-$("shX").onclick=async()=>{const res=window.__shr;if(!res)return;const t=shareText(res.d);
-  try{const f=new File([res.blob],"meychan_result.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}catch(e){if(e&&e.name==="AbortError")return}
-  window.open("https://x.com/intent/post?text="+encodeURIComponent(t),"_blank")};
+const toast=t=>{const d=document.createElement("div");d.className="shToast";d.textContent=t;$("shareM").appendChild(d);setTimeout(()=>d.remove(),3200)};
+$("shX").onclick=()=>{const res=window.__shr;if(!res){toast("画像を作成中…少し待ってね");return}
+  let f=null;try{f=new File([res.blob],"meychan_result.png",{type:"image/png"})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:shareText(res.d)}).catch(e=>{if(!e||e.name!=="AbortError")toast("共有できなかったので、画像を長押しで保存→𝕏で添付してね")});return}
+  toast("この環境では画像つき共有ができないので、画像を長押しで保存してから「𝕏に投稿」で添付してね")};
 $("shSave").onclick=()=>{const res=window.__shr;if(!res)return;const a=document.createElement("a");a.href=res.url;a.download="meychan_result.png";document.body.appendChild(a);a.click();a.remove()};
-$("shTxt").onclick=()=>{const res=window.__shr;const t=shareText(res?res.d:shareData());window.open("https://x.com/intent/post?text="+encodeURIComponent(t),"_blank")};
+$("shTxt").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(shareText((window.__shr||{}).d||shareData()))}catch(e){}const res=window.__shr;const t=shareText(res?res.d:shareData());const u="https://x.com/intent/post?text="+encodeURIComponent(t);const w=window.open(u,"_blank");if(!w)location.href=u};
 $("shClose").onclick=()=>$("shareM").classList.remove("on");
 $("rGa").onclick=()=>{$("bres").classList.remove("on");tab("G")};
 $("rNext").onclick=()=>{const go=lastWin;$("bres").classList.remove("on");renderBattle();if(go)setTimeout(()=>{if(!fighting)fight()},450)};
